@@ -1,7 +1,7 @@
 import { apiRequest } from '@/api/client'
 
 export type Issue = { row: number | null; column: number | null; columnName: string | null; severity: 'ERROR' | 'WARNING' | string; code: string; message: string }
-export type ImportReport = { datasetId: string | null; surveyType: string; status: string; rowsRead: number; rowsValid: number; rowsRejected: number; warnings: number; errors: number; issues: Issue[] }
+export type ImportReport = { datasetId: string | null; surveyType: string; status: string; rowsRead: number; rowsValid: number; rowsRejected: number; warnings: number; errors: number; duplicates: number; issues: Issue[] }
 export type DatasetSummary = { id: string; surveyType: string; sourceFileName: string; displayName: string; period: number | null; importedAt?: string; status: string; rowsRead: number; rowsValid: number; rowsRejected: number; warnings: number; errors: number }
 
 async function sendFile(path: '/datasets/validate' | '/datasets/import', file: File) {

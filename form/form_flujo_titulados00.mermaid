@@ -1,4 +1,7 @@
 flowchart TD
+  INICIO{"Consentimiento informado"}
+  INICIO -->|"Acepto"| S1
+  INICIO -->|"Sin aceptación"| SALIR(["Sin envío"])
   S1["1. DATOS GENERALES"]
   S2["2. FORMACIÓN COMPLEMENTARIA"]
   S3["3. INTERÉS EN POSGRADO"]
@@ -19,7 +22,7 @@ flowchart TD
   S4 --> S5
   S5 -->|"Actualmente me encuentro trabajando en una organización"| S6
   S5 -->|"Actualmente NO trabajo"| S8
-  S5 -->|"Actualmente dedico mi tiempo COMPLETO a un emprendimiento pr"| S7
+  S5 -->|"Emprendimiento propio a tiempo completo"| S7
   S6 --> S9
   S7 --> S9
   S8 -->|"SI"| S10

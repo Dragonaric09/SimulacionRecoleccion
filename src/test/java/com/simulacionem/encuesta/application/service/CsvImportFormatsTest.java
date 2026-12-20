@@ -116,6 +116,92 @@ class CsvImportFormatsTest {
         assertThat(report.issues()).extracting(ImportIssueDto::code).containsExactly("INSTRUMENTO_NO_RECONOCIDO");
     }
 
+    @Test
+    void depuraPorOrganizacionAntesDeCalcularYNoExponeIdentificadores() throws IOException {
+        var lines = resourceLines("empleadores_v2.csv");
+        StringBuilder csv = new StringBuilder(lines.getFirst())
+                .append(",Competencias TRANSVERSALES [Ética profesional],Competencias TRANSVERSALES [Responsabilidad social]\n");
+        var names = List.of("Comteco", "COMTECO R.L.", "Comteco RL", "Datec Corp", "DATEC Corp.");
+        for (int i = 0; i < 80; i++) {
+            String organization = i < names.size() ? names.get(i) : "Organización " + i;
+            csv.append(lines.get(1).replace("Empresa A", organization).replace("46276.40", String.valueOf(46080 - i)))
+                    .append(",4 - Suficiente,5 - Muy suficiente\n");
+        }
+        var file = upload(csv.toString());
+        var preview = service.validate(file);
+        assertThat(preview.rowsRead()).isEqualTo(80);
+        assertThat(preview.rowsValid()).isEqualTo(77);
+        assertThat(preview.duplicates()).isEqualTo(3);
+        assertThat(messages(preview, "RESPUESTA_DUPLICADA")).hasSize(3)
+                .anyMatch(m -> m.contains("fila 2.")).anyMatch(m -> m.contains("fila 5."));
+        var report = service.importFile(file);
+        try {
+            UUID id = report.datasetId();
+            assertThat(report.issues()).isEqualTo(preview.issues());
+            assertThat(report.rowsRejected()).isEqualTo(3);
+            assertThat(report.errors()).isZero();
+            assertThat(count("SELECT count(*) FROM employer_response e JOIN survey_response s ON s.id = e.response_id"
+                    + " WHERE s.dataset_id = ?", id)).isEqualTo(77);
+            assertThat(count("SELECT count(*) FROM survey_response WHERE dataset_id = ? AND "
+                    + "(raw_payload::text || normalized_payload::text) ~* 'comteco|datec|ejemplo.org'", id)).isZero();
+            assertThat(count("SELECT count(*) FROM competence_rating r JOIN survey_response s ON s.id = r.response_id"
+                    + " WHERE s.dataset_id = ?", id)).isEqualTo(154);
+            assertThat(analytics.summary(id, "EMPLEADORES", List.of("posibilidad_incorporacion"))
+                    .distributions().get("posibilidad_incorporacion").validCount()).isEqualTo(77);
+        } finally {
+            if (report.datasetId() != null) datasets.deleteById(report.datasetId());
+        }
+    }
+
+    @Test
+    void distingueReenviosDeContactosParcialesYAnonimos() throws IOException {
+        String text = String.join("\n", resourceLines("titulados_msforms.csv"));
+        int start = text.indexOf("\n1,46141");
+        String row = text.substring(start + 1).split("\n")[0];
+        StringBuilder csv = new StringBuilder(text.substring(0, start)).append(",Email de contacto,Teléfono\n");
+        for (int i = 0; i < 184; i++) {
+            int key = i < 5 ? new int[]{5, 5, 6, 7, 8}[i] : i;
+            csv.append(row).append(",persona").append(key).append("@example.org,")
+                    .append(i < 5 ? "+591 " : "").append(70000000 + key).append('\n');
+        }
+        var preview = service.validate(upload(csv.toString()));
+        assertThat(preview.rowsValid()).isEqualTo(179);
+        assertThat(preview.duplicates()).isEqualTo(5);
+        assertThat(preview.issues().toString()).doesNotContain("@example.org", "70000005");
+        String header = text.substring(0, start) + ",Email de contacto,Teléfono\n";
+        var partial = service.validate(upload(header + row + ",P@EXAMPLE.ORG,70001112\n"
+                + row + ",p@example.org,70001113\n" + row + ",anonymous,00000000\n" + row + ",anonymous,00000000\n"));
+        assertThat(partial.rowsValid()).isEqualTo(4);
+        assertThat(messages(partial, "CONTACTO_COMPARTIDO")).hasSize(1);
+        assertThat(partial.duplicates()).isZero();
+    }
+
+    @Test
+    void noAlmacenaFilasSinConsentimientoNiDesplazaUnaValida() throws IOException {
+        var lines = resourceLines("empleadores_v2.csv");
+        var file = upload(lines.getFirst() + ",Consentimiento informado\n" + lines.get(1) + ",Acepto\n"
+                + lines.get(1) + ",No\n" + lines.get(1) + ",\n");
+        var report = service.importFile(file);
+        try {
+            assertThat(report.rowsRejected()).isEqualTo(2);
+            assertThat(report.duplicates()).isZero();
+            assertThat(messages(report, "SIN_CONSENTIMIENTO")).hasSize(2);
+            assertThat(count("SELECT count(*) FROM survey_response WHERE dataset_id = ?", report.datasetId())).isOne();
+        } finally {
+            if (report.datasetId() != null) datasets.deleteById(report.datasetId());
+        }
+    }
+
+    private static List<String> resourceLines(String name) throws IOException {
+        try (InputStream input = CsvImportFormatsTest.class.getResourceAsStream("/encuesta/" + name)) {
+            return new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+        }
+    }
+
+    private static MockMultipartFile upload(String csv) {
+        return new MockMultipartFile("file", "qa.csv", "text/csv", csv.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
     private ImportReportDto importResource(String name) throws IOException {
         try (InputStream input = getClass().getResourceAsStream("/encuesta/" + name)) {
             assertThat(input).as("recurso %s", name).isNotNull();

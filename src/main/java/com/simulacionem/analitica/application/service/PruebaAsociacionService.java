@@ -57,6 +57,10 @@ public class PruebaAsociacionService {
         String nivelFila = nombreNivel(fila);
         String nivelColumna = nombreNivel(columna);
 
+        if (fila == Level.MULTIPLE || columna == Level.MULTIPLE) {
+            return ResultadoAsociacion.noAplicable(nivelFila, nivelColumna, n, alfa,
+                    "Las respuestas múltiples requieren analizar cada opción por separado.");
+        }
         if (filas < 2 || columnas < 2) {
             return ResultadoAsociacion.noAplicable(nivelFila, nivelColumna, n, alfa,
                     "La tabla necesita al menos 2 categorías con datos en filas y en columnas.");
@@ -99,7 +103,8 @@ public class PruebaAsociacionService {
                 "CHI_CUADRADO".equals(r.codigo()) ? "χ²" : null, r.estadistico(), r.gradosLibertad(),
                 r.pValor(), metodo, alfa, r.rechazaHipotesis(),
                 dosPorDos ? "φ (phi)" : "V de Cramér", r.vCramer(), magnitudCramer(r.vCramer(), dfMenor),
-                r.celdasEsperadasMenores5(), r.totalCeldas(), r.esperadaMinima());
+                r.celdasEsperadasMenores5(), r.totalCeldas(), r.esperadaMinima(),
+                "CHI_CUADRADO".equals(r.codigo()) ? null : SeleccionPruebaEstadisticaService.pearson(t));
     }
 
     // ---------------------------------------------------------------- ordinal × ordinal
@@ -123,7 +128,7 @@ public class PruebaAsociacionService {
                 "r de Pearson: supone distancias iguales entre categorías y normalidad, algo que una escala ordinal no garantiza.");
         return new ResultadoAsociacion("SPEARMAN", "ρ de Spearman", true, nivelFila, nivelColumna, motivo, descartadas,
                 n, "ρ", redondear(rho, 4), null, redondear(p, 6), metodo, alfa, p < alfa,
-                "ρ de Spearman", redondear(rho, 4), magnitudCorrelacion(rho), null, null, null);
+                "ρ de Spearman", redondear(rho, 4), magnitudCorrelacion(rho), null, null, null, SeleccionPruebaEstadisticaService.pearson(t));
     }
 
     /** ρ de Spearman: correlación de Pearson entre los rangos medios de filas y columnas, ponderada por las frecuencias. */
@@ -198,7 +203,7 @@ public class PruebaAsociacionService {
         return new ResultadoAsociacion("MANN_WHITNEY", "U de Mann–Whitney", true, nivelFila, nivelColumna, motivo, descartadas,
                 n, "U", redondear(u1, 2), null, redondear(p, 6), metodo, alfa, p < alfa,
                 "Correlación biserial de rangos", redondear(rankBiserial, 4), magnitudCorrelacion(rankBiserial),
-                null, null, null);
+                null, null, null, SeleccionPruebaEstadisticaService.pearson(g));
     }
 
     /** U del primer grupo con rangos medios de la variable ordinal combinada. */
@@ -251,7 +256,7 @@ public class PruebaAsociacionService {
                 "χ² de Pearson: compara frecuencias pero descarta el orden de la escala.");
         return new ResultadoAsociacion("KRUSKAL_WALLIS", "H de Kruskal–Wallis", true, nivelFila, nivelColumna, motivo, descartadas,
                 n, "H", redondear(h, 4), k - 1, redondear(p, 6), metodo, alfa, p < alfa,
-                "ε² (épsilon cuadrado)", redondear(epsilon2, 4), magnitudEpsilon(epsilon2), null, null, null);
+                "ε² (épsilon cuadrado)", redondear(epsilon2, 4), magnitudEpsilon(epsilon2), null, null, null, SeleccionPruebaEstadisticaService.pearson(g));
     }
 
     /** H de Kruskal–Wallis con corrección por empates; grupos en filas, categorías ordinales en columnas. */
@@ -438,11 +443,12 @@ public class PruebaAsociacionService {
             long n, String estadisticoNombre, Double estadistico, Integer gradosLibertad,
             Double pValor, String metodoP, double alfa, boolean significativo,
             String efectoNombre, Double efecto, String magnitud,
-            Integer celdasEsperadasMenores5, Integer totalCeldas, Double esperadaMinima) {
+            Integer celdasEsperadasMenores5, Integer totalCeldas, Double esperadaMinima,
+            SeleccionPruebaEstadisticaService.Pearson pearson) {
 
         static ResultadoAsociacion noAplicable(String nivelFila, String nivelColumna, long n, double alfa, String motivo) {
             return new ResultadoAsociacion("NO_APLICABLE", "No aplicable", false, nivelFila, nivelColumna, motivo, List.of(),
-                    n, null, null, null, null, null, alfa, false, null, null, null, null, null, null);
+                    n, null, null, null, null, null, alfa, false, null, null, null, null, null, null, null);
         }
     }
 }

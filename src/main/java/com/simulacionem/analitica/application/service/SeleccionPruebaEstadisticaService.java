@@ -1,6 +1,5 @@
 package com.simulacionem.analitica.application.service;
 
-import org.apache.commons.math3.distribution.ChiSquaredDistribution;
 import org.apache.commons.math3.special.Gamma;
 import org.springframework.stereotype.Service;
 
@@ -51,17 +50,11 @@ public class SeleccionPruebaEstadisticaService {
                     + ") no hay potencia para contrastar la asociación. Se muestran los conteos.");
         }
 
-        double[][] esperadas = esperadas(tabla, n);
-        double esperadaMinima = Double.MAX_VALUE;
-        int celdasMenores5 = 0;
-        for (double[] fila : esperadas) {
-            for (double valor : fila) {
-                esperadaMinima = Math.min(esperadaMinima, valor);
-                if (valor < 5.0) celdasMenores5++;
-            }
-        }
-        double chiCuadrado = chiCuadrado(tabla, esperadas);
-        int gradosLibertad = (filas - 1) * (columnas - 1);
+        Pearson pearson = pearson(tabla);
+        double chiCuadrado = pearson.estadistico();
+        int gradosLibertad = pearson.gradosLibertad();
+        double esperadaMinima = pearson.esperadaMinima();
+        int celdasMenores5 = pearson.celdasMenores5();
         double vCramer = redondear(Math.sqrt(chiCuadrado / (n * (double) (Math.min(filas, columnas) - 1))), 4);
         Contexto contexto = new Contexto(n, celdasMenores5, totalCeldas, redondear(esperadaMinima, 2), vCramer);
 
@@ -71,8 +64,7 @@ public class SeleccionPruebaEstadisticaService {
                     "Tabla 2×2 con " + celdasMenores5 + " celda(s) con frecuencia esperada < 5: la aproximación χ² "
                             + "no es fiable y se calcula la probabilidad exacta (hipergeométrica).");
         }
-        boolean cumpleCochran = esperadaMinima >= 1.0 && celdasMenores5 <= 0.2 * totalCeldas;
-        if (!cumpleCochran) {
+        if (pearson.pValor() == null) {
             double p = fisherFreemanHaltonMonteCarlo(tabla);
             return resultado("FISHER_FREEMAN_HALTON", "Fisher-Freeman-Halton (Monte Carlo)", null, null, p, alfa,
                     contexto, SIMULACIONES_MONTE_CARLO,
@@ -81,9 +73,8 @@ public class SeleccionPruebaEstadisticaService {
                             + ": no se cumple la regla de Cochran para χ². Se usa la extensión r×c de Fisher con "
                             + SIMULACIONES_MONTE_CARLO + " tablas simuladas.");
         }
-        double p = new ChiSquaredDistribution(null, gradosLibertad).cumulativeProbability(chiCuadrado);
         return resultado("CHI_CUADRADO", "Chi-cuadrado de Pearson", redondear(chiCuadrado, 4), gradosLibertad,
-                1.0 - p, alfa, contexto, null,
+                pearson.pValor(), alfa, contexto, null,
                 "Todas las frecuencias esperadas son ≥ 1 y como máximo el 20 % son < 5 (regla de Cochran): "
                         + "la aproximación χ² es válida.");
     }
@@ -165,6 +156,30 @@ public class SeleccionPruebaEstadisticaService {
             valores[i] = valores[j];
             valores[j] = temporal;
         }
+    }
+
+    public record Pearson(double estadistico, int gradosLibertad, int celdasMenores5, int totalCeldas,
+                          double esperadaMinima, Double pValor) {}
+
+    /** Tabla de respuesta única, sin marginales vacías y con el mínimo de observaciones ya comprobado. */
+    static Pearson pearson(long[][] tabla) {
+        int filas = tabla.length;
+        int columnas = tabla[0].length;
+        long n = total(tabla);
+        double[][] esperadas = esperadas(tabla, n);
+        double esperadaMinima = Double.MAX_VALUE;
+        int celdasMenores5 = 0;
+        for (double[] fila : esperadas) {
+            for (double valor : fila) {
+                esperadaMinima = Math.min(esperadaMinima, valor);
+                if (valor < 5.0) celdasMenores5++;
+            }
+        }
+        double chiCuadrado = chiCuadrado(tabla, esperadas);
+        int gradosLibertad = (filas - 1) * (columnas - 1);
+        boolean fiable = esperadaMinima >= 1.0 && celdasMenores5 <= 0.2 * filas * columnas;
+        Double p = fiable ? Gamma.regularizedGammaQ(gradosLibertad / 2.0, chiCuadrado / 2.0) : null;
+        return new Pearson(chiCuadrado, gradosLibertad, celdasMenores5, filas * columnas, esperadaMinima, p);
     }
 
     private static double chiCuadrado(long[][] tabla, double[][] esperadas) {

@@ -48,7 +48,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Importación de encuestas en un solo recorrido del CSV.
+ * Importación por lotes con una revisión previa de identidades cuando existen columnas de contacto.
  *
  * Las filas se normalizan, se validan y se escriben por lotes ({@link #BATCH_SIZE}); nunca se
  * mantienen todas en memoria. Un archivo ya importado se rechaza por su huella SHA-256.
@@ -158,6 +158,22 @@ public class CsvImportService {
             int timestampColumn = timestampColumn(headers);
             boolean[] personalColumns = personalColumns(headers);
 
+            int consent = indexOf(headers, "consentimiento informado");
+            DuplicateReview review = new DuplicateReview(detected, headers);
+            if (review.enabled()) {
+                // Elegir la última respuesta válida antes de escribir el primer lote, aun con el CSV desordenado.
+                try (CSVParser candidates = csvParser(bytes)) {
+                    for (CSVRecord record : candidates) {
+                        RowResult candidate = readRow(type, headers, timestampColumn, personalColumns, record,
+                                rawHeaders.size(), presentKeys, consent);
+                        if (candidate.valid()) review.accept(record, candidate.rowNumber(), candidate.submittedAt(), candidate.values());
+                    }
+                }
+            } else {
+                tally.add(new Issue(null, null, null, null, "ADVERTENCIA", "SIN_CLAVE_DUPLICADOS",
+                        "El archivo no contiene identificadores para comprobar respuestas repetidas. Verifica la depuración en origen."));
+            }
+            Map<Integer, DuplicateReview.Match> matches = review.finish();
             DatasetImportEntity dataset = null;
             Map<String, Long> competenceIds = Map.of();
             if (persist) {
@@ -169,9 +185,20 @@ public class CsvImportService {
 
             List<ResponseRow> batch = new ArrayList<>(persist ? BATCH_SIZE : 0);
             for (CSVRecord record : parser) {
-                RowResult row = readRow(type, headers, timestampColumn, personalColumns, record, rawHeaders.size(), presentKeys);
+                RowResult row = readRow(type, headers, timestampColumn, personalColumns, record, rawHeaders.size(), presentKeys, consent);
+                DuplicateReview.Match match = matches.get(row.rowNumber());
+                if (match != null) {
+                    String message = match.exclude()
+                            ? "Fila " + row.rowNumber() + " excluida por coincidencia de " + match.reason()
+                                    + ". Se conserva la fila " + match.keptRow() + "."
+                            : "Fila " + row.rowNumber() + " con un contacto compartido con la fila " + match.keptRow()
+                                    + ". Revisa ambas respuestas. No se excluye por esta coincidencia.";
+                    row.issues().add(new Issue(row.rowNumber(), null, null, null, "ADVERTENCIA",
+                            match.exclude() ? "RESPUESTA_DUPLICADA" : "CONTACTO_COMPARTIDO", message));
+                }
                 tally.addRow(row);
                 tally.addAll(row.issues());
+                if (row.issues().stream().anyMatch(issue -> issue.code().equals("SIN_CONSENTIMIENTO"))) continue;
                 for (int column : format.unexpectedContent(record)) {
                     tally.add(new Issue(row.rowNumber(), column + 1, fileHeaders.get(column), clean(record.get(column)), "ADVERTENCIA",
                             "COLUMNA_DESCARTADA_CON_TEXTO", "La columna de calificación «" + fileHeaders.get(column)
@@ -209,9 +236,15 @@ public class CsvImportService {
     }
 
     private RowResult readRow(String type, List<String> headers, int timestampColumn, boolean[] personalColumns,
-                              CSVRecord record, int expectedColumns, Set<String> presentKeys) {
+                              CSVRecord record, int expectedColumns, Set<String> presentKeys, int consent) {
         int rowNumber = (int) record.getRecordNumber() + 1;
         List<Issue> rowIssues = new ArrayList<>();
+        if (consent >= 0 && (consent >= record.size() || !Set.of("si", "si, acepto", "acepto", "true", "1")
+                .contains(FieldMappingSupport.matchable(record.get(consent))))) {
+            rowIssues.add(new Issue(rowNumber, consent + 1, headers.get(consent), null, "ERROR", "SIN_CONSENTIMIENTO",
+                    "Falta la aceptación del consentimiento informado. La respuesta no se guardó."));
+            return new RowResult(rowNumber, Map.of(), Map.of(), null, rowIssues);
+        }
         if (record.size() != expectedColumns) {
             rowIssues.add(new Issue(rowNumber, null, null, null, "ERROR", "FILA_DESALINEADA",
                     "La fila no tiene la misma cantidad de columnas que el encabezado"));
@@ -440,11 +473,11 @@ public class CsvImportService {
                 .map(i -> new ImportIssueDto(i.row(), i.column(), i.columnName(), i.severity(), i.code(), i.message()))
                 .toList();
         return new ImportReportDto(datasetId, type, status, tally.rowsRead, tally.rowsValid, tally.rowsRejected,
-                tally.warnings, tally.errors, reported);
+                tally.warnings, tally.errors, tally.duplicates, reported);
     }
 
     private ImportReportDto failure(String code, String message) {
-        return new ImportReportDto(null, "DESCONOCIDO", "CON_ERRORES", 0, 0, 0, 0, 1,
+        return new ImportReportDto(null, "DESCONOCIDO", "CON_ERRORES", 0, 0, 0, 0, 1, 0,
                 List.of(new ImportIssueDto(null, null, null, "ERROR", code, message)));
     }
 
@@ -454,6 +487,7 @@ public class CsvImportService {
         int rowsRead;
         int rowsValid;
         int rowsRejected;
+        int duplicates;
         int errors;
         int warnings;
         Short period;
@@ -470,6 +504,7 @@ public class CsvImportService {
         }
 
         void add(Issue issue) {
+            if ("RESPUESTA_DUPLICADA".equals(issue.code())) duplicates++;
             if ("ERROR".equals(issue.severity())) errors++;
             else warnings++;
             if (stored.size() < MAX_STORED_ISSUES) stored.add(issue);
@@ -479,7 +514,8 @@ public class CsvImportService {
     private record RowResult(int rowNumber, Map<String, Object> raw, Map<String, Object> values,
                              OffsetDateTime submittedAt, List<Issue> issues) {
         boolean valid() {
-            return issues.stream().noneMatch(issue -> issue.severity().equals("ERROR"));
+            return issues.stream().noneMatch(issue -> issue.severity().equals("ERROR")
+                    || issue.code().equals("RESPUESTA_DUPLICADA"));
         }
     }
 
@@ -519,6 +555,15 @@ public class CsvImportService {
         Map<String, Object> values = mapper.map(headers, record, mappingIssues);
         mappingIssues.forEach(issue -> rowIssues.add(toIssue(issue)));
         addDerivedValues(values, headers, record, mapper.gridDefinitions());
+        values.entrySet().removeIf(entry -> {
+            if (!entry.getKey().startsWith("competence:")) return false;
+            String label = String.valueOf(entry.getValue());
+            if (ratingValue(label) != null || label.equalsIgnoreCase("No observado")) return false;
+            rowIssues.add(new Issue((int) record.getRecordNumber() + 1, null, entry.getKey(), null,
+                    "ADVERTENCIA", "VALOR_FUERA_DE_ESCALA",
+                    "La competencia requiere una puntuación de 1 a 5 o «No observado». Se omitió la celda."));
+            return true;
+        });
         mapper.validate(values, (int) record.getRecordNumber() + 1, presentKeys).forEach(issue -> rowIssues.add(toIssue(issue)));
         return values;
     }
@@ -738,11 +783,8 @@ public class CsvImportService {
     }
 
     private Short ratingValue(String value) {
-        try {
-            return (short) Integer.parseInt(value.trim().replaceFirst("[^0-9]*([1-5]).*", "$1"));
-        } catch (NumberFormatException ex) {
-            return null;
-        }
+        String text = value.trim();
+        return text.matches("[1-5](?:\\s*[-–—]\\s*.+)?") ? (short) (text.charAt(0) - '0') : null;
     }
 
     private int indexOf(List<String> headers, String fragment) {

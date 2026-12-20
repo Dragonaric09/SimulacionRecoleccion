@@ -22,6 +22,14 @@ export type AssociationResult = {
   celdasEsperadasMenores5: number | null
   totalCeldas: number | null
   esperadaMinima: number | null
+  pearson?: {
+    estadistico: number
+    gradosLibertad: number
+    celdasMenores5: number
+    totalCeldas: number
+    esperadaMinima: number
+    pValor: number | null
+  } | null
 }
 
 export type MeasurementLevel = 'NOMINAL' | 'BINARIA' | 'ORDINAL' | 'MULTIPLE'

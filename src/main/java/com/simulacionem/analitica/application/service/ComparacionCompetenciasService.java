@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
  * Prueba elegida: <b>U de Mann-Whitney</b>. Los datos son ordinales (Likert 1–5), los grupos son independientes
  * y de tamaño distinto, y las respuestas no son normales; por eso no se usa t de Student ni χ². Con muestras
  * chicas (algún grupo con n &lt; 10) el p-valor se obtiene por permutación; si no, por aproximación normal con
- * corrección por empates. Como se contrastan 14 competencias a la vez, los p-valores se ajustan con Holm.
+ * corrección por empates. Como se contrastan varias competencias a la vez, los p-valores se ajustan con Holm.
  */
 @Service
 public class ComparacionCompetenciasService {

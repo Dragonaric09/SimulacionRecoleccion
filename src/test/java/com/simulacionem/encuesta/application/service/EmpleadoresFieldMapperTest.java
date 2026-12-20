@@ -89,9 +89,11 @@ class EmpleadoresFieldMapperTest {
     }
 
     @Test
-    void elInstrumentoTieneDieciochoAfirmacionesYCatorceCompetencias() {
+    void elInstrumentoIncluyeEticaYResponsabilidadSocialPorSeparado() {
         assertThat(EmpleadoresFieldMapper.VALUATIONS).hasSize(18);
-        assertThat(EmpleadoresFieldMapper.COMPETENCE_CODES).hasSize(14);
+        assertThat(EmpleadoresFieldMapper.COMPETENCE_CODES).hasSize(16)
+                .containsEntry("etica profesional", "etica_profesional")
+                .containsEntry("responsabilidad social", "responsabilidad_social");
     }
 
     @Test

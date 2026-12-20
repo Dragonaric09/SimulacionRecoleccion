@@ -73,7 +73,22 @@ export function AssociationTestCard({ result, rowLabel, columnLabel, detail = tr
           <Fact label="Celdas con esperada < 5" value={`${result.celdasEsperadasMenores5} de ${result.totalCeldas}`} />
         )}
       </dl>
-      {detail && <p className="mt-3 text-ink-700"><span className="font-semibold">Por qué esta prueba: </span>{result.motivo}</p>}
+      {result.pearson && (
+        <div className="mt-3 rounded-md bg-surface-container-low p-3 text-ink-700">
+          <p className="font-semibold">Contraste complementario de independencia</p>
+          <p>
+            χ² de Pearson = {formatDecimal(result.pearson.estadistico, 4)} · gl = {result.pearson.gradosLibertad}
+            {result.pearson.pValor != null && ` · p = ${formatP(result.pearson.pValor)}`}
+          </p>
+          <p className="mt-1 text-xs">
+            {result.pearson.celdasMenores5} de {result.pearson.totalCeldas} celdas con frecuencia esperada menor que 5.
+            {result.pearson.pValor == null
+              ? ' Las frecuencias son insuficientes para interpretar el valor p de Pearson. Usa la prueba principal.'
+              : ' Este cálculo trata las categorías sin considerar su orden. La decisión corresponde a la prueba principal.'}
+          </p>
+        </div>
+      )}
+      {(detail || !result.aplicable) && <p className="mt-3 text-ink-700"><span className="font-semibold">Por qué esta prueba: </span>{result.motivo}</p>}
       {detail && result.descartadas.length > 0 && (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-600">
           {result.descartadas.map((reason) => <li key={reason}>{reason}</li>)}

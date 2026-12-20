@@ -129,4 +129,6 @@ export const COMPETENCE_ORDER = [
   'Liderazgo',
   'Inglés técnico',
   'Aprendizaje autónomo',
+  'Ética profesional',
+  'Responsabilidad social',
 ] as const

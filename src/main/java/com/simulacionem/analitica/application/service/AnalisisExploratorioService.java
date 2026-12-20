@@ -114,8 +114,8 @@ public class AnalisisExploratorioService {
                 value = number(row.zValue());
                 if (value == null) {
                     boolean text = row.zRaw() != null && !row.zRaw().isBlank();
-                    exclusions.merge(text ? "«" + z.label() + "» escrita con texto no numérico (cuenta en n, no en m)"
-                            : "«" + z.label() + "» vacía (cuenta en n, no en m)", 1L, Long::sum);
+                    exclusions.merge(text ? "«" + z.label() + "» con texto no numérico o valor fuera de rango (cuenta en n, no en m)"
+                            : "«" + z.label() + "» vacía o marcada sin respuesta (cuenta en n, no en m)", 1L, Long::sum);
                 }
             }
             classified.add(new Classified(row.x(), row.y(), value));

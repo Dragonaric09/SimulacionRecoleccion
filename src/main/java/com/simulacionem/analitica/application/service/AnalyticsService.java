@@ -6,6 +6,7 @@ import com.simulacionem.analitica.application.dto.CompetenceAverageDto;
 import com.simulacionem.analitica.application.dto.CrossTabulationDto;
 import com.simulacionem.analitica.application.dto.EmploymentProfileDto;
 import com.simulacionem.analitica.application.dto.EmploymentDashboardDto;
+import com.simulacionem.encuesta.application.service.NumericResponse;
 import com.simulacionem.encuesta.infrastructure.persistence.entity.CompetenceRatingEntity;
 import com.simulacionem.encuesta.infrastructure.persistence.entity.DatasetImportEntity;
 import com.simulacionem.encuesta.infrastructure.persistence.entity.SurveyResponseEntity;
@@ -509,11 +510,13 @@ public class AnalyticsService {
         List<ExploratoryRow> rows = new ArrayList<>(filtered.size());
         for (SurveyResponseEntity response : filtered) {
             Object raw = zColumn == null ? null : response.getNormalizedPayload().get("column_" + zColumn);
+            String original = raw == null ? null : String.valueOf(raw).trim();
+            if (NumericResponse.isMissing(original)) original = null;
             rows.add(new ExploratoryRow(
                     analyticValue(response, rowField), fieldApplies(response, rowField),
                     analyticValue(response, columnField), fieldApplies(response, columnField),
                     value(response, valueField), fieldApplies(response, valueField),
-                    raw == null ? null : String.valueOf(raw).trim()));
+                    original));
         }
         java.util.Set<String> present = new java.util.HashSet<>();
         for (String field : List.of(rowField, columnField, valueField)) {

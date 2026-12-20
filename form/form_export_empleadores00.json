@@ -10,6 +10,7 @@
         "accion": "SIGUE_A_LA_SIGUIENTE_SECCION"
       },
       "preguntas": [
+        0,
         1,
         2,
         3,
@@ -73,6 +74,16 @@
     }
   ],
   "preguntas": [
+    {
+      "orden": 0,
+      "seccion": 1,
+      "tipo": "CHECKBOX",
+      "titulo": "Consentimiento informado",
+      "ayuda": "La participación es voluntaria. La Carrera de Ingeniería de Sistemas usará las respuestas para la autoevaluación académica y el análisis de empleabilidad. Los datos de contacto e identificación permiten comprobar respuestas repetidas. Los resultados se presentarán de forma agregada, sin divulgar esos datos. Si no acepta este uso, cierre el formulario sin enviarlo.",
+      "requerida": true,
+      "tiene_otro": false,
+      "opciones": ["Acepto"]
+    },
     {
       "orden": 1,
       "seccion": 1,
@@ -729,7 +740,9 @@
         "Resolución de problemas",
         "Liderazgo",
         "Inglés técnico",
-        "Aprendizaje autónomo"
+        "Aprendizaje autónomo",
+        "Ética profesional",
+        "Responsabilidad social"
       ],
       "columnas": [
         "1 - Muy insuficiente",

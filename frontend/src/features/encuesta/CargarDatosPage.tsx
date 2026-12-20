@@ -65,6 +65,7 @@ type SurveyType = "TITULADOS" | "EMPLEADORES";
 export function CargarDatosPage() {
   const { activeIds, refreshDatasets, setActiveDataset } = useDatasetContext();
   const [surveyType, setSurveyType] = useState<SurveyType>("TITULADOS");
+  const [authorized, setAuthorized] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [report, setReport] = useState<ImportReport | null>(null);
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
@@ -82,9 +83,10 @@ export function CargarDatosPage() {
 
   async function chooseFile(selected: File | null) {
     setFile(null);
+    if (inputRef.current) inputRef.current.value = "";
     setReport(null);
     setError(null);
-    if (!selected) return;
+    if (!selected || !authorized || loading) return;
     setLoading("validate");
     try {
       const next = await toUploadableFile(selected);
@@ -102,7 +104,7 @@ export function CargarDatosPage() {
   }
 
   async function process() {
-    if (!file || !report || report.rowsValid === 0) return;
+    if (!authorized || !file || !report || report.datasetId || report.rowsValid === 0) return;
     setLoading("import");
     setError(null);
     try {
@@ -170,8 +172,10 @@ export function CargarDatosPage() {
       };
   const visibleDatasets = datasets.filter((dataset) => dataset.surveyType === surveyType);
   const canProcess = Boolean(
+    authorized &&
     file &&
     report &&
+    !report.datasetId &&
     report.rowsValid > 0 &&
     report.surveyType === surveyType,
   );
@@ -213,7 +217,29 @@ export function CargarDatosPage() {
           <CardDescription>Archivo CSV (UTF-8) o Excel (.xlsx) exportado desde Google Forms o Microsoft Forms</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="space-y-2 rounded-lg border border-border-line bg-surface-container-low p-4 text-sm text-ink-700">
+            <h2 className="font-semibold text-ink-900">Privacidad de las respuestas</h2>
+            <p>
+              El archivo se envía al servidor al seleccionarlo. Se usan los contactos de titulados y los
+              nombres de las organizaciones para detectar duplicados dentro del archivo. Esas columnas
+              se excluyen del análisis. Retira los datos personales de las respuestas abiertas antes de cargarlo.
+            </p>
+            <label className="flex items-start gap-2 font-medium">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={authorized}
+                disabled={loading !== null}
+                onChange={(event) => {
+                  setAuthorized(event.target.checked);
+                  if (!event.target.checked) void chooseFile(null);
+                }}
+              />
+              Confirmo que tengo autorización para procesar estas respuestas con fines académicos.
+            </label>
+          </div>
           <input
+            disabled={!authorized || loading !== null}
             ref={inputRef}
             type="file"
             accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -222,6 +248,7 @@ export function CargarDatosPage() {
           />
           <button
             type="button"
+            disabled={!authorized || loading !== null}
             onClick={() => inputRef.current?.click()}
             className={`group flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-line bg-surface-container-low p-10 text-center transition-colors ${surveyAccent.borderHover} ${surveyAccent.backgroundHover}`}
           >
@@ -229,7 +256,7 @@ export function CargarDatosPage() {
               <FileUp className="size-7 transition-transform group-hover:-translate-y-0.5" />
             </span>
             <span className="font-medium text-ink-900">
-              Haz clic para buscar un archivo… o arrástralo aquí
+              {!authorized ? "Confirma la autorización para seleccionar el archivo" : loading === "validate" ? "Validando archivo…" : "Seleccionar archivo"}
             </span>
             <span className="text-xs text-ink-600">
               {file
@@ -249,7 +276,7 @@ export function CargarDatosPage() {
                 </AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction variant="outline" size="sm" onClick={() => chooseFile(null)}>
+                <AttachmentAction disabled={loading !== null} variant="outline" size="sm" onClick={() => chooseFile(null)}>
                   Quitar archivo
                 </AttachmentAction>
               </AttachmentActions>
@@ -370,6 +397,13 @@ function ImportReportView({
             </div>
           ))}
         </div>
+        {report.duplicates > 0 && (
+          <StatusPanel
+            kind="warning"
+            title={`Respuestas duplicadas excluidas · ${report.duplicates}`}
+            description="Ya están incluidas en las filas rechazadas. Se conserva la respuesta válida más reciente de cada grupo. En empates se usa la última fila. Revisa las incidencias antes de importar."
+          />
+        )}
         {incompleteFormat && (
           <StatusPanel
             kind="warning"
@@ -590,6 +624,10 @@ function formatIssueCode(value: string) {
     TIPO_NO_RECONOCIDO: "Tipo no reconocido",
     COLUMNA_SIN_NOMBRE: "Columna sin nombre",
     ENCABEZADO_DUPLICADO: "Encabezado duplicado",
+    RESPUESTA_DUPLICADA: "Respuesta duplicada",
+    SIN_CONSENTIMIENTO: "Sin consentimiento",
+    CONTACTO_COMPARTIDO: "Posible duplicado",
+    SIN_CLAVE_DUPLICADOS: "Sin identificadores para comparar",
     FILA_DESALINEADA: "Fila desalineada",
     FECHA_NO_RECONOCIDA: "Fecha no reconocida",
     NUMERO_NO_RECONOCIDO: "Número no reconocido",

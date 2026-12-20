@@ -97,6 +97,9 @@ class SourceFormatTest {
         assertThat(FieldMappingSupport.yearsOrNumber("unos 3 meses")).isEqualTo(0.25);
         assertThat(FieldMappingSupport.yearsOrNumber("ninguno, siempre estuve con trabajo")).isEqualTo(0.0);
         assertThat(FieldMappingSupport.yearsOrNumber("gjvu")).isNull();
+        for (String invalid : List.of("-2", "101", "3-5 años", "dos años", "abc3", "4xyz")) {
+            assertThat(FieldMappingSupport.yearsOrNumber(invalid)).as(invalid).isNull();
+        }
     }
 
     @Test

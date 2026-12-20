@@ -368,6 +368,38 @@ export function EmpleadoresDashboardPage() {
             </Panel>
             <Panel>
               <ChartCard
+                title="Proyección de contratación"
+                n={data.hiringProbability.answered}
+                help="Intención declarada para los próximos años. Cada porcentaje usa las respuestas válidas de esta pregunta."
+                onExportCsv={() => exportItems('proyeccion-contratacion', data.hiringProbability.items)}
+              >
+                {data.hiringProbability.answered ? (
+                  <>
+                    <table className="w-full text-left text-sm tabular-nums">
+                      <thead>
+                        <tr><th>Previsión</th><th className="text-right">Cantidad</th><th className="text-right">%</th></tr>
+                      </thead>
+                      <tbody>
+                        {data.hiringProbability.items.map((item) => (
+                          <tr className="border-t border-border-line" key={item.label}>
+                            <td className="py-2">{probabilityLabel(item.label)}</td>
+                            <td className="text-right">{formatCount(item.count)}</td>
+                            <td className="text-right">{formatPercent(item.percent)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="mt-3 text-sm text-ink-600">
+                      {data.hiringProbability.items.find((item) => item.label === PROBABILITY_ORDER[1])?.count ?? 0} de{' '}
+                      {data.hiringProbability.answered} organizaciones condicionan la incorporación al crecimiento o a nuevos proyectos.
+                      La intención declarada no garantiza vacantes.
+                    </p>
+                  </>
+                ) : <p>Sin respuestas válidas sobre contratación futura.</p>}
+              </ChartCard>
+            </Panel>
+            <Panel>
+              <ChartCard
                 title="Contratación según probabilidad de contratar"
                 n={data.hiringProbability.answered}
                 help="Cada barra es una respuesta sobre la probabilidad de contratar; el color indica si la organización contrató en los últimos 5 años."

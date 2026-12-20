@@ -7,7 +7,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 final class FieldMappingSupport {
@@ -101,15 +100,24 @@ final class FieldMappingSupport {
         String normalized = clean(value).toLowerCase(Locale.ROOT)
                 .replace("á", "a").replace("é", "e").replace("í", "i")
                 .replace("ó", "o").replace("ú", "u");
-        if (Set.of("no aplica", "no corresponde", "n/a", "na", "no sabe", "no responde", "sin respuesta", "-").contains(normalized)) return;
-        Double parsed = yearsOrNumber(normalized);
+        if (NumericResponse.isMissing(normalized)) return;
+        boolean year = key.equals("anio_titulacion") || key.equals("anio_inicio_operaciones");
+        Double parsed = year ? calendarYear(normalized) : yearsOrNumber(normalized);
         if (parsed != null) {
             values.put(key, parsed);
         } else {
             issues.add(new MappingIssue((int) record.getRecordNumber() + 1, indexOf(headers, fragment) + 1, fragment, value,
                     "ADVERTENCIA", "NUMERO_NO_RECONOCIDO",
-                    "La respuesta «" + value + "» no es numérica para «" + fragment + "» y se omitirá del cálculo"));
+                    "Fila " + (record.getRecordNumber() + 1) + ". Valor no válido para «" + fragment + "». "
+                            + (year ? "Usa un año de cuatro cifras, sin superar el año actual."
+                            : "Usa una cantidad entre 0 y 100 años. Se omitió la celda del cálculo.")));
         }
+    }
+
+    private static Double calendarYear(String text) {
+        if (!text.matches("\\d{4}(?:[.,]0+)?")) return null;
+        int year = Integer.parseInt(text.substring(0, 4));
+        return year >= 1000 && year <= java.time.Year.now().getValue() ? (double) year : null;
     }
 
     private static final java.util.regex.Pattern FIRST_NUMBER = java.util.regex.Pattern.compile("\\d+(?:[.,]\\d+)?");
@@ -123,12 +131,16 @@ final class FieldMappingSupport {
         if (!number.find()) {
             return normalized.matches(".*\\b(ningun[oa]?|nada|nunca|cero)\\b.*") ? 0.0 : null;
         }
+        // Las exportaciones antiguas admiten unidades explícitas, pero no signos negativos, rangos ni códigos.
+        String prefix = normalized.substring(0, number.start()).trim();
+        if (!prefix.matches("(?:unos?|aprox\\.?|aproximadamente|cerca de|alrededor de|hace)?")) return null;
         double value = Double.parseDouble(number.group().replace(',', '.'));
-        String unit = normalized.substring(number.end());
-        if (unit.matches("\\s*mes.*")) return Math.round(value / 12 * 100) / 100.0;
-        if (unit.matches("\\s*semana.*")) return Math.round(value / 52 * 100) / 100.0;
-        if (unit.matches("\\s*dia.*")) return Math.round(value / 365 * 100) / 100.0;
-        return value;
+        if (!Double.isFinite(value)) return null;
+        String unit = normalized.substring(number.end()).trim().replaceFirst(" +-[ ]+[^0-9]+$", "");
+        if (!unit.matches("(?:años?|anos?|anios?|mes(?:es)?|semanas?|dias?)?\\.?")) return null;
+        double years = unit.startsWith("mes") ? value / 12 : unit.startsWith("semana") ? value / 52
+                : unit.startsWith("dia") ? value / 365 : value;
+        return years > 100 ? null : Math.round(years * 100) / 100.0;
     }
 
     static String firstValue(List<String> headers, CSVRecord record, String fragment) {
@@ -173,7 +185,8 @@ final class FieldMappingSupport {
 
     private static boolean isPersonalUncached(String header) {
         String value = matchable(header);
-        return value.contains("correo") || value.contains("email") || value.contains("nombre") || value.contains("apellido")
+        return value.contains("celular") || value.contains("e-mail") || value.contains("consentimiento informado")
+                || value.contains("correo") || value.contains("email") || value.contains("nombre") || value.contains("apellido")
                 || value.contains("razon social") || value.contains("direccion") || value.contains("telefon")
                 || value.contains("whatsapp") || value.contains("linkedin") || value.contains("representante")
                 || value.contains("pagina web") || value.matches(".*\\bnit\\b.*");

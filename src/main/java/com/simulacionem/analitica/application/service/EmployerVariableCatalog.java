@@ -74,7 +74,9 @@ public final class EmployerVariableCatalog {
             new String[]{"resolucion_problemas", "Resolución de problemas"},
             new String[]{"liderazgo", "Liderazgo"},
             new String[]{"ingles_tecnico", "Inglés técnico"},
-            new String[]{"aprendizaje_autonomo", "Aprendizaje autónomo"});
+            new String[]{"aprendizaje_autonomo", "Aprendizaje autónomo"},
+            new String[]{"etica_profesional", "Ética profesional"},
+            new String[]{"responsabilidad_social", "Responsabilidad social"});
 
     public static final List<Variable> VARIABLES = build();
 
@@ -165,7 +167,7 @@ public final class EmployerVariableCatalog {
                 "CASE WHEN e.competence_average IS NULL THEN NULL WHEN e.competence_average < 2 THEN 'Menos de 2'"
                         + " WHEN e.competence_average < 3 THEN '2 a 2,9' WHEN e.competence_average < 4 THEN '3 a 3,9' ELSE '4 o más' END",
                 List.of("Menos de 2", "2 a 2,9", "3 a 3,9", "4 o más"), BAR_SCALE,
-                "Promedio de las 14 competencias de cada organización, agrupado en rangos."));
+                "Promedio de las competencias observadas de cada organización, agrupado en rangos."));
         return List.copyOf(list);
     }
 

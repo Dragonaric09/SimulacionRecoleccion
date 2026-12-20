@@ -13,6 +13,19 @@ class PruebaAsociacionServiceTest {
     private final PruebaAsociacionService service = new PruebaAsociacionService(new SeleccionPruebaEstadisticaService());
 
     @Test
+    void muestraPearsonComplementarioSinCambiarLaPruebaPrincipal() {
+        long[][] table = {{15, 5}, {5, 15}};
+        var result = service.analizar(table, Level.ORDINAL, Level.ORDINAL, 0.05);
+        assertThat(result.codigo()).isEqualTo("SPEARMAN");
+        assertThat(result.pearson().estadistico()).isCloseTo(10.0, within(1e-8));
+        assertThat(result.pearson().gradosLibertad()).isOne();
+        assertThat(result.pearson().pValor()).isCloseTo(0.0015654, within(1e-7));
+        var sparse = service.analizar(new long[][]{{1, 1}, {2, 20}}, Level.NOMINAL, Level.ORDINAL, 0.05);
+        assertThat(sparse.pearson().pValor()).isNull();
+        assertThat(service.analizar(table, Level.MULTIPLE, Level.NOMINAL, 0.05).pearson()).isNull();
+    }
+
+    @Test
     void ordinalPorOrdinalUsaSpearmanConRangosMedios() {
         // x = [1, 2, 3, 4, 5], y = [5, 6, 7, 8, 7] → ρ = 0.8208 (scipy.stats.spearmanr)
         long[][] tabla = {

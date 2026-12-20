@@ -45,6 +45,8 @@ const SHORT_COMPETENCE: Record<string, string> = {
   liderazgo: 'Liderazgo',
   ingles_tecnico: 'Inglés técnico',
   aprendizaje_autonomo: 'Aprendizaje autónomo',
+  etica_profesional: 'Ética profesional',
+  responsabilidad_social: 'Responsabilidad social',
 }
 
 export function competenceLabel(code: string, fallback: string) {

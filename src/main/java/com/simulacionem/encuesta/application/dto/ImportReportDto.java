@@ -12,5 +12,6 @@ public record ImportReportDto(
         int rowsRejected,
         int warnings,
         int errors,
+        int duplicates,
         List<ImportIssueDto> issues) {
 }

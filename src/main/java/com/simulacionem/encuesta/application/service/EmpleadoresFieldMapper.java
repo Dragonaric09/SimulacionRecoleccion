@@ -67,7 +67,9 @@ final class EmpleadoresFieldMapper implements SurveyFieldMapper {
             Map.entry("resolucion de problemas", "resolucion_problemas"),
             Map.entry("liderazgo", "liderazgo"),
             Map.entry("ingles tecnico", "ingles_tecnico"),
-            Map.entry("aprendizaje autonomo", "aprendizaje_autonomo"));
+            Map.entry("aprendizaje autonomo", "aprendizaje_autonomo"),
+            Map.entry("etica profesional", "etica_profesional"),
+            Map.entry("responsabilidad social", "responsabilidad_social"));
 
     /** Opciones de la pregunta de casillas «tipo de cargos» (orden 23 del formulario). */
     static final List<String> CARGO_OPTIONS = List.of(
