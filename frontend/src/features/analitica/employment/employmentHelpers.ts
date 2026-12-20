@@ -33,9 +33,21 @@ export function majorityLabel(distribution?: CategoryDistribution) {
   return entry?.[0] ?? "—";
 }
 
-export function booleanCount(distribution: CategoryDistribution, value: boolean) {
-  const key = Object.keys(distribution.counts).find((item) => item.toLowerCase() === String(value));
-  return key ? distribution.counts[key] : 0;
+/** Los resúmenes pueden traer etiquetas en español o booleanos serializados. */
+export function binaryResponses(distribution?: CategoryDistribution) {
+  let yes = 0;
+  let no = 0;
+  for (const [label, count] of Object.entries(distribution?.counts ?? {})) {
+    const key = normalizeAnalyticsLabel(label);
+    if (["si", "true", "1"].includes(key)) yes += count;
+    if (["no", "false", "0"].includes(key)) no += count;
+  }
+  return { yes, total: yes + no };
+}
+
+export function firstEmploymentResponses(distributions: Record<string, CategoryDistribution>) {
+  const current = distributions.es_primer_empleo;
+  return binaryResponses(current?.validCount ? current : distributions.primera_experiencia_laboral);
 }
 
 export function booleanLabel(value: string) {

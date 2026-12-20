@@ -66,7 +66,9 @@ export function EmploymentProfilePage({ printAll = false }: { printAll?: boolean
         onChange={setDatasetId}
         loading={datasetsLoading}
       />
-      {summary && !printAll && <FilterToolbar summary={summary} onQueryChange={setFilterQuery} />}
+      {summary && summary.datasetId === datasetId && !printAll && (
+        <FilterToolbar summary={summary} onQueryChange={setFilterQuery} />
+      )}
       {loading && (
         <StatusPanel
           kind="loading"
@@ -84,7 +86,7 @@ export function EmploymentProfilePage({ printAll = false }: { printAll?: boolean
           description="Importa un CSV de titulados desde Cargar datos para ver este perfil."
         />
       )}
-      {summary && (
+      {summary && summary.datasetId === datasetId && !loading && !error && (
         <>
           {!printAll && (
             <Tabs value={activeTab} onValueChange={setActiveTab}>

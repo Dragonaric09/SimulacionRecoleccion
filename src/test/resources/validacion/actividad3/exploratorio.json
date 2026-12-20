@@ -1,0 +1,1779 @@
+{
+ "registros": [
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.5
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 16.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Robótica",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Base de datos",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 2.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 20.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 12.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 13.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 10.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Robótica",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": null
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Beca total",
+   "genero": "Hombre",
+   "anios": 28.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Robótica",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 8.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 8.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 12.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 7.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Beca total",
+   "genero": "Hombre",
+   "anios": 13.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 13.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 22.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 13.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 25.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 22.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 10.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 9.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Beca total",
+   "genero": "Hombre",
+   "anios": 23.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 0.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Base de datos",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 8.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Beca parcial",
+   "genero": "Hombre",
+   "anios": 23.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Base de datos",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 25.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 8.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 0.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 20.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 35.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 28.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Robótica",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 11.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Beca parcial",
+   "genero": "Hombre",
+   "anios": 12.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 19.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 13.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 26.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 12.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 12.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 18.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Beca parcial",
+   "genero": "Mujer",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 8.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Beca parcial",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 25.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 17.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Robótica",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 14.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": null
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "En búsqueda laboral",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 17.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 17.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 11.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 15.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 4.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 3.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Beca parcial",
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 7.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": null
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Base de datos",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 25.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 2.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Ingeniería de software",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 6.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Emprendimiento propio",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Base de datos",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 21.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "No",
+   "area": null,
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 5.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Inteligencia artificial",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "No",
+   "formacion": "Sí",
+   "area": null,
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Ingeniería de software",
+   "financiamiento": null,
+   "genero": "Mujer",
+   "anios": 1.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "Sí",
+   "area": "Inteligencia artificial",
+   "financiamiento": "Recursos propios",
+   "genero": "Mujer",
+   "anios": 20.0
+  },
+  {
+   "situacion": "Trabaja en una organización",
+   "interes": "Sí",
+   "formacion": "No",
+   "area": "Redes de datos y seguridad",
+   "financiamiento": null,
+   "genero": "Hombre",
+   "anios": 16.0
+  }
+ ],
+ "casos": [
+  {
+   "id": "E1",
+   "x": "situacion_laboral_actual",
+   "y": "interes_posgrado",
+   "z": "anios_vida_profesional",
+   "genero": null,
+   "filas": [
+    "Trabaja en una organización",
+    "Emprendimiento propio",
+    "En búsqueda laboral"
+   ],
+   "columnas": [
+    "Sí",
+    "No"
+   ],
+   "celdas": [
+    {
+     "fila": "Trabaja en una organización",
+     "columna": "Sí",
+     "n": 89,
+     "m": 88,
+     "cobertura": 98.87640449438203,
+     "media": 9.261363636363637,
+     "mediana": 6.0,
+     "desviacion": 7.9517139310315565,
+     "minimo": 1.0,
+     "maximo": 35.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Trabaja en una organización",
+     "columna": "No",
+     "n": 19,
+     "m": 19,
+     "cobertura": 100.0,
+     "media": 10.131578947368421,
+     "mediana": 8.0,
+     "desviacion": 8.605298925118364,
+     "minimo": 0.0,
+     "maximo": 28.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Emprendimiento propio",
+     "columna": "Sí",
+     "n": 11,
+     "m": 10,
+     "cobertura": 90.9090909090909,
+     "media": 6.7,
+     "mediana": 3.5,
+     "desviacion": 7.409453421137082,
+     "minimo": 1.0,
+     "maximo": 21.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Emprendimiento propio",
+     "columna": "No",
+     "n": 4,
+     "m": 4,
+     "cobertura": 100.0,
+     "media": 18.5,
+     "mediana": 18.5,
+     "desviacion": 5.196152422706632,
+     "minimo": 14.0,
+     "maximo": 23.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "En búsqueda laboral",
+     "columna": "Sí",
+     "n": 23,
+     "m": 22,
+     "cobertura": 95.65217391304348,
+     "media": 5.909090909090909,
+     "mediana": 4.0,
+     "desviacion": 6.3539196070059285,
+     "minimo": 1.0,
+     "maximo": 26.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "En búsqueda laboral",
+     "columna": "No",
+     "n": 2,
+     "m": 2,
+     "cobertura": 100.0,
+     "media": 1.0,
+     "mediana": 1.0,
+     "desviacion": 1.4142135623730951,
+     "minimo": 0.0,
+     "maximo": 2.0,
+     "estado": "COMPLETO"
+    }
+   ],
+   "total": {
+    "n": 148,
+    "m": 145,
+    "cobertura": 97.97297297297297,
+    "media": 8.831034482758621,
+    "mediana": 6.0,
+    "desviacion": 7.921976440760813,
+    "minimo": 0.0,
+    "maximo": 35.0,
+    "estado": "COMPLETO"
+   }
+  },
+  {
+   "id": "E1 · Mujer",
+   "x": "situacion_laboral_actual",
+   "y": "interes_posgrado",
+   "z": "anios_vida_profesional",
+   "genero": "Mujer",
+   "filas": [
+    "Trabaja en una organización",
+    "Emprendimiento propio",
+    "En búsqueda laboral"
+   ],
+   "columnas": [
+    "Sí",
+    "No"
+   ],
+   "celdas": [
+    {
+     "fila": "Trabaja en una organización",
+     "columna": "Sí",
+     "n": 21,
+     "m": 20,
+     "cobertura": 95.23809523809524,
+     "media": 10.0,
+     "mediana": 7.0,
+     "desviacion": 8.843671540473984,
+     "minimo": 1.0,
+     "maximo": 25.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Trabaja en una organización",
+     "columna": "No",
+     "n": 2,
+     "m": 2,
+     "cobertura": 100.0,
+     "media": 4.5,
+     "mediana": 4.5,
+     "desviacion": 4.949747468305833,
+     "minimo": 1.0,
+     "maximo": 8.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Emprendimiento propio",
+     "columna": "Sí",
+     "n": 2,
+     "m": 2,
+     "cobertura": 100.0,
+     "media": 11.0,
+     "mediana": 11.0,
+     "desviacion": 14.142135623730951,
+     "minimo": 1.0,
+     "maximo": 21.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Emprendimiento propio",
+     "columna": "No",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "En búsqueda laboral",
+     "columna": "Sí",
+     "n": 8,
+     "m": 8,
+     "cobertura": 100.0,
+     "media": 7.875,
+     "mediana": 5.5,
+     "desviacion": 8.509448530058473,
+     "minimo": 1.0,
+     "maximo": 26.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "En búsqueda laboral",
+     "columna": "No",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    }
+   ],
+   "total": {
+    "n": 33,
+    "m": 32,
+    "cobertura": 96.96969696969697,
+    "media": 9.1875,
+    "mediana": 6.0,
+    "desviacion": 8.60396570230563,
+    "minimo": 1.0,
+    "maximo": 26.0,
+    "estado": "COMPLETO"
+   }
+  },
+  {
+   "id": "E2",
+   "x": "area_posgrado_interes",
+   "y": "financiamiento_posgrado_cursado",
+   "z": "anios_vida_profesional",
+   "genero": null,
+   "filas": [
+    "Inteligencia artificial",
+    "Ingeniería de software",
+    "Redes de datos y seguridad",
+    "Base de datos",
+    "Robótica"
+   ],
+   "columnas": [
+    "Recursos propios",
+    "Beca parcial",
+    "Beca total"
+   ],
+   "celdas": [
+    {
+     "fila": "Inteligencia artificial",
+     "columna": "Recursos propios",
+     "n": 39,
+     "m": 39,
+     "cobertura": 100.0,
+     "media": 9.538461538461538,
+     "mediana": 8.0,
+     "desviacion": 7.40499885868769,
+     "minimo": 1.0,
+     "maximo": 35.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Inteligencia artificial",
+     "columna": "Beca parcial",
+     "n": 2,
+     "m": 2,
+     "cobertura": 100.0,
+     "media": 9.0,
+     "mediana": 9.0,
+     "desviacion": 4.242640687119285,
+     "minimo": 6.0,
+     "maximo": 12.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Inteligencia artificial",
+     "columna": "Beca total",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "Ingeniería de software",
+     "columna": "Recursos propios",
+     "n": 21,
+     "m": 20,
+     "cobertura": 95.23809523809524,
+     "media": 5.65,
+     "mediana": 2.0,
+     "desviacion": 6.200806399170998,
+     "minimo": 1.0,
+     "maximo": 20.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Ingeniería de software",
+     "columna": "Beca parcial",
+     "n": 1,
+     "m": 1,
+     "cobertura": 100.0,
+     "media": 1.0,
+     "mediana": 1.0,
+     "desviacion": null,
+     "minimo": 1.0,
+     "maximo": 1.0,
+     "estado": "UNA_MEDIDA"
+    },
+    {
+     "fila": "Ingeniería de software",
+     "columna": "Beca total",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "Redes de datos y seguridad",
+     "columna": "Recursos propios",
+     "n": 13,
+     "m": 12,
+     "cobertura": 92.3076923076923,
+     "media": 8.583333333333334,
+     "mediana": 6.5,
+     "desviacion": 6.584531920042654,
+     "minimo": 2.0,
+     "maximo": 26.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Redes de datos y seguridad",
+     "columna": "Beca parcial",
+     "n": 1,
+     "m": 1,
+     "cobertura": 100.0,
+     "media": 1.0,
+     "mediana": 1.0,
+     "desviacion": null,
+     "minimo": 1.0,
+     "maximo": 1.0,
+     "estado": "UNA_MEDIDA"
+    },
+    {
+     "fila": "Redes de datos y seguridad",
+     "columna": "Beca total",
+     "n": 1,
+     "m": 1,
+     "cobertura": 100.0,
+     "media": 13.0,
+     "mediana": 13.0,
+     "desviacion": null,
+     "minimo": 13.0,
+     "maximo": 13.0,
+     "estado": "UNA_MEDIDA"
+    },
+    {
+     "fila": "Base de datos",
+     "columna": "Recursos propios",
+     "n": 6,
+     "m": 6,
+     "cobertura": 100.0,
+     "media": 11.5,
+     "mediana": 11.5,
+     "desviacion": 9.85393322486001,
+     "minimo": 1.0,
+     "maximo": 22.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Base de datos",
+     "columna": "Beca parcial",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "Base de datos",
+     "columna": "Beca total",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "Robótica",
+     "columna": "Recursos propios",
+     "n": 2,
+     "m": 2,
+     "cobertura": 100.0,
+     "media": 10.0,
+     "mediana": 10.0,
+     "desviacion": 5.656854249492381,
+     "minimo": 6.0,
+     "maximo": 14.0,
+     "estado": "COMPLETO"
+    },
+    {
+     "fila": "Robótica",
+     "columna": "Beca parcial",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    },
+    {
+     "fila": "Robótica",
+     "columna": "Beca total",
+     "n": 0,
+     "m": 0,
+     "cobertura": null,
+     "media": null,
+     "mediana": null,
+     "desviacion": null,
+     "minimo": null,
+     "maximo": null,
+     "estado": "SIN_OBSERVACIONES"
+    }
+   ],
+   "total": {
+    "n": 86,
+    "m": 84,
+    "cobertura": 97.67441860465117,
+    "media": 8.452380952380953,
+    "mediana": 6.0,
+    "desviacion": 7.1328271518681845,
+    "minimo": 1.0,
+    "maximo": 35.0,
+    "estado": "COMPLETO"
+   }
+  }
+ ]
+}

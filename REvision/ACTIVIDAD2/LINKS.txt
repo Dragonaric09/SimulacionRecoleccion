@@ -1,0 +1,17 @@
+DEPLOY 
+https://tss.jhaseftsaat.dev/login
+
+ENCUESTA EMPLEADORES
+
+https://tss.jhaseftsaat.dev/f/90dcad06-a35d-41e4-9e70-47f95229f228
+
+ENCUESTRA TITULADOS
+
+https://tss.jhaseftsaat.dev/f/c05e7518-6f6c-4114-b928-2b073ca7b0de
+
+REPO FRONTEND
+https://github.com/Jhaseft/tss_frontend
+
+REPO BACKEND
+https://github.com/Jhaseft/tss_backend
+

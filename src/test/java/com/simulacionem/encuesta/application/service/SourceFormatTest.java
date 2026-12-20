@@ -17,6 +17,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Discriminación del formato de origen y control de inconsistencias de los archivos del docente. */
 class SourceFormatTest {
+    @Test
+    void descartaDatosDelPrimerEmpleoSiLaPersonaNuncaTrabajo() throws IOException {
+        List<String> headers = List.of("Situación laboral actual", "¿Ha tenido algún trabajo antes?",
+                "¿Cuánto tiempo se demoró en conseguir su primer trabajo?", "¿En cuántos empleos usted se ha desempeñado?",
+                "¿El trabajo que ejerce actualmente es su primer empleo?", "Cantidad corresponde al total de tiempo");
+        var mapper = new TituladosFieldMapper();
+        var values = mapper.map(headers, record("Actualmente NO trabajo,No,3 meses,2,Sí,6 meses"), new ArrayList<>());
+        assertThat(values).containsEntry("anios_desempleo", 0.5)
+                .doesNotContainKeys("es_primer_empleo", "primera_experiencia_laboral", "tiempo_primer_empleo", "cantidad_empleos");
+        var previous = mapper.map(headers, record("Actualmente NO trabajo,Sí,3 meses,2,No,6 meses"), new ArrayList<>());
+        assertThat(previous).containsEntry("tiempo_primer_empleo", "3 meses").containsEntry("cantidad_empleos", "2")
+                .doesNotContainKey("es_primer_empleo");
+    }
+
 
     /** Encabezados con la forma de la exportación de MS Forms (cuestionario) del archivo de titulados. */
     private static final List<String> MS_FORMS = List.of(

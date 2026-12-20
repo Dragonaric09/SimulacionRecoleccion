@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { apiRequest } from '@/api/client'
+import { firstEmploymentResponses } from '@/features/analitica/employment/employmentHelpers'
 import type { AnalyticsSummary, CategoryDistribution } from '@/features/analitica/api'
 import type {
   Competence,
@@ -161,6 +162,7 @@ function ReportContent({ data }: { data: ReportData }) {
   const employment = laborCounts(labor)
   const occupied = employment.organization + employment.entrepreneurship
   const interest = affirmative(summary.distributions.interes_posgrado)
+  const firstEmployment = firstEmploymentResponses(summary.distributions)
   const valuationDistribution = satisfaction.distributions.satisfaccion_formacion
   const concordanceDistribution = satisfaction.distributions.concordancia_formacion_requerimientos
   const relevanceDistribution = satisfaction.distributions.pertinencia_trabajo_formacion
@@ -183,11 +185,8 @@ function ReportContent({ data }: { data: ReportData }) {
           />
           <Kpi
             label="Primer empleo actual"
-            value={formatPercent(
-              affirmative(summary.distributions.es_primer_empleo),
-              Math.max(occupied, 1),
-            )}
-            note="Base: titulados ocupados"
+            value={firstEmployment.total ? formatPercent(firstEmployment.yes, firstEmployment.total) : '—'}
+            note={`${firstEmployment.total} respuestas válidas de titulados ocupados`}
           />
           <Kpi
             label="Mediana de titulación"

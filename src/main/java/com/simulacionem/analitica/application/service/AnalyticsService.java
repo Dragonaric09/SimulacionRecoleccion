@@ -22,7 +22,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -96,6 +95,9 @@ public class AnalyticsService {
         return summarize(dataset, rows, fields, allRows.size(), yearBounds(allRows), true);
     }
 
+    private static final List<String> UNEMPLOYMENT_FIELDS = List.of(
+            "experiencia_laboral_previa", "primera_experiencia_laboral", "razon_no_trabaja", "anios_desempleo");
+
     /** Carga la sección de empleabilidad con una sola evaluación del filtro. */
     @Transactional(readOnly = true)
     public EmploymentDashboardDto employmentDashboard(UUID datasetId, TituladosFilter filter) {
@@ -110,8 +112,7 @@ public class AnalyticsService {
                 "area_trabajo", "pertinencia_trabajo_formacion"), allRows.size(), yearBounds(allRows), false);
         EmploymentProfileDto profile = employmentProfileFromRows(dataset, rows);
         AnalyticsSummaryDto unemployment = summarize(dataset, rows.stream()
-                .filter(this::isUnemployed).toList(), List.of(
-                        "primera_experiencia_laboral", "razon_no_trabaja", "anios_desempleo"));
+                .filter(this::isUnemployed).toList(), UNEMPLOYMENT_FIELDS);
         AnalyticsSummaryDto firstEmployment = summarize(dataset, rows.stream()
                 .filter(this::isFirstEmploymentBranch).toList(), List.of("tiempo_primer_empleo"));
         AnalyticsSummaryDto entrepreneurship = summarize(dataset, rows.stream()
@@ -133,8 +134,7 @@ public class AnalyticsService {
                 .stream()
                 .filter(this::isUnemployed)
                 .toList();
-        return summarize(dataset, rows, List.of(
-                "primera_experiencia_laboral", "razon_no_trabaja", "anios_desempleo"));
+        return summarize(dataset, rows, UNEMPLOYMENT_FIELDS);
     }
 
     @Transactional(readOnly = true)
@@ -198,7 +198,7 @@ public class AnalyticsService {
                 continue;
             }
             boolean keepNonAnswers = "EMPLEADORES".equals(dataset.getSurveyType()) && field.startsWith("valoracion_");
-            List<String> values = rowsForField(rows, field).stream().map(r -> value(r, field))
+            List<String> values = rows.stream().filter(r -> fieldApplies(r, field)).map(r -> value(r, field))
                     .filter(v -> keepNonAnswers ? v != null && !v.isBlank() : isAnalyticValue(v)).toList();
             if (numericField(field)) {
                 List<Double> numbers = values.stream().map(this::number).filter(java.util.Objects::nonNull).toList();
@@ -218,41 +218,42 @@ public class AnalyticsService {
     }
 
     private boolean sqlSummaryField(String field) {
-        if (multiCategoryField(field) || organizationWorkField(field)) return false;
-        if (field.equals("edad_rango") || field.equals("sector_trabajo") || field.equals("es_primer_empleo")) return false;
-        if (List.of("formacion_complementaria_nivel", "institucion_formacion_complementaria",
-                "financiamiento_posgrado_cursado", "nivel_posgrado_interes", "area_posgrado_interes",
-                "modalidad_posgrado", "institucion_posgrado_interes", "financiamiento_posgrado_estimado").contains(field)) return false;
-        return true;
+        if (multiCategoryField(field) || branch(field) != Branch.ALL) return false;
+        return !field.equals("edad_rango");
     }
 
-    private List<SurveyResponseEntity> rowsForField(List<SurveyResponseEntity> rows, String field) {
-        if (organizationWorkField(field)) {
-            return rows.stream().filter(this::worksInOrganization).toList();
-        }
-        if (field.equals("es_primer_empleo")) {
-            return rows.stream().filter(this::isOccupied).toList();
-        }
-        if (List.of("formacion_complementaria_nivel", "institucion_formacion_complementaria",
-                "financiamiento_posgrado_cursado").contains(field)) {
-            return rows.stream()
-                    .filter(row -> affirmative(value(row, "tiene_formacion_complementaria")))
-                    .toList();
-        }
-        if (List.of("nivel_posgrado_interes", "area_posgrado_interes", "modalidad_posgrado",
-                "institucion_posgrado_interes", "financiamiento_posgrado_estimado").contains(field)) {
-            return rows.stream()
-                    .filter(row -> affirmative(value(row, "interes_posgrado")))
-                    .toList();
-        }
-        return rows;
+    // Las consultas SQL directas no aplican los saltos del formulario.
+    private enum Branch { ALL, ORGANIZATION, ENTREPRENEUR, OCCUPIED, UNEMPLOYED, WORK_HISTORY, EDUCATION, POSTGRADUATE }
+
+    private static Branch branch(String field) {
+        return switch (field) {
+            case "sector_trabajo", "sector_trabajo_actual", "rubro_trabajo_actual", "remuneracion_rango",
+                    "area_trabajo", "cargo_actual", "pertinencia_trabajo_formacion", "departamento_trabajo",
+                    "medio_obtencion_empleo", "antiguedad_trabajo" -> Branch.ORGANIZATION;
+            case "origen_emprendimiento", "entregable_emprendimiento", "financiamiento_emprendimiento",
+                    "satisfaccion_emprendimiento", "importancia_formacion_emprendimiento" -> Branch.ENTREPRENEUR;
+            case "es_primer_empleo", "primera_experiencia_laboral" -> Branch.OCCUPIED;
+            case "anios_desempleo", "razon_no_trabaja", "experiencia_laboral_previa" -> Branch.UNEMPLOYED;
+            case "tiempo_primer_empleo", "cantidad_empleos" -> Branch.WORK_HISTORY;
+            case "formacion_complementaria_nivel", "institucion_formacion_complementaria",
+                    "financiamiento_posgrado_cursado" -> Branch.EDUCATION;
+            case "nivel_posgrado_interes", "area_posgrado_interes", "modalidad_posgrado",
+                    "institucion_posgrado_interes", "financiamiento_posgrado_estimado" -> Branch.POSTGRADUATE;
+            default -> Branch.ALL;
+        };
     }
 
-    private boolean organizationWorkField(String field) {
-        return List.of("sector_trabajo", "sector_trabajo_actual", "rubro_trabajo_actual", "remuneracion_rango",
-                "area_trabajo", "cargo_actual", "pertinencia_trabajo_formacion",
-                "departamento_trabajo", "medio_obtencion_empleo", "antiguedad_trabajo")
-                .contains(field);
+    private boolean fieldApplies(SurveyResponseEntity response, String field) {
+        return switch (branch(field)) {
+            case ALL -> true;
+            case ORGANIZATION -> worksInOrganization(response);
+            case ENTREPRENEUR -> isEntrepreneur(response);
+            case OCCUPIED -> isOccupied(response);
+            case UNEMPLOYED -> isUnemployed(response);
+            case WORK_HISTORY -> isFirstEmploymentBranch(response);
+            case EDUCATION -> affirmative(value(response, "tiene_formacion_complementaria"));
+            case POSTGRADUATE -> affirmative(value(response, "interes_posgrado"));
+        };
     }
 
     private boolean worksInOrganization(SurveyResponseEntity response) {
@@ -262,15 +263,6 @@ public class AnalyticsService {
 
     private boolean isOccupied(SurveyResponseEntity response) {
         return worksInOrganization(response) || isEntrepreneur(response);
-    }
-
-    private boolean crossFieldBranchAllows(SurveyResponseEntity response, String field) {
-        if (organizationWorkField(field)) return worksInOrganization(response);
-        if (List.of("nivel_posgrado_interes", "area_posgrado_interes", "modalidad_posgrado",
-                "institucion_posgrado_interes", "financiamiento_posgrado_estimado").contains(field)) {
-            return affirmative(value(response, "interes_posgrado"));
-        }
-        return true;
     }
 
     private boolean affirmative(String raw) {
@@ -489,6 +481,7 @@ public class AnalyticsService {
         }
         if ("TITULADOS".equals(dataset.getSurveyType()) && (filter == null || !filter.active())
                 && tituladosSql != null && !multiCategoryField(rowField) && !multiCategoryField(columnField)
+                && branch(rowField) == Branch.ALL && branch(columnField) == Branch.ALL
                 && !rowField.equals("segmento_titulacion") && !columnField.equals("segmento_titulacion")) {
             return tituladosSql.cross(dataset.getId(), rowField, columnField);
         }
@@ -535,18 +528,12 @@ public class AnalyticsService {
 
     private String analyticValue(SurveyResponseEntity response, String field) {
         String text = value(response, field);
-        return isAnalyticValue(text) ? text.trim() : null;
-    }
-
-    /** Si la pregunta le corresponde a la persona según las ramas del formulario (las mismas de los resúmenes). */
-    private boolean fieldApplies(SurveyResponseEntity response, String field) {
-        if ("anios_desempleo".equals(field)) return isUnemployed(response);
-        if ("es_primer_empleo".equals(field)) return isOccupied(response);
-        if (List.of("formacion_complementaria_nivel", "institucion_formacion_complementaria",
-                "financiamiento_posgrado_cursado").contains(field)) {
-            return affirmative(value(response, "tiene_formacion_complementaria"));
+        if (!isAnalyticValue(text)) return null;
+        if ("area_posgrado_interes".equals(field)) {
+            List<String> options = uniqueOptions(field, text, new LinkedHashMap<>());
+            return options.isEmpty() ? null : String.join("; ", options);
         }
-        return crossFieldBranchAllows(response, field);
+        return text.trim();
     }
 
     /** Una fila de la tabulación exploratoria; {@code zValue} es el número ya normalizado y {@code zRaw} el texto original. */
@@ -574,41 +561,35 @@ public class AnalyticsService {
 
     private CrossTabulationDto crossFromRows(DatasetImportEntity dataset, String rowField, String columnField,
                                              List<SurveyResponseEntity> valid) {
-        List<SurveyResponseEntity> usable = valid.stream()
-                .filter(r -> crossFieldBranchAllows(r, rowField) && crossFieldBranchAllows(r, columnField))
-                .filter(r -> value(r, rowField) != null && value(r, columnField) != null).toList();
-        List<String> rowCategories = usable.stream()
-                .map(r -> canonicalizeCategoryValue(rowField, value(r, rowField)))
-                .filter(Objects::nonNull)
-                .distinct().sorted().toList();
-        List<String> columnCategories = usable.stream()
-                .map(r -> canonicalizeCategoryValue(columnField, value(r, columnField)))
-                .filter(Objects::nonNull)
-                .distinct().sorted().toList();
+        Map<String, Map<String, Long>> counts = new LinkedHashMap<>();
+        for (SurveyResponseEntity response : valid) {
+            if (!fieldApplies(response, rowField) || !fieldApplies(response, columnField)) continue;
+            String row = analyticValue(response, rowField);
+            String column = analyticValue(response, columnField);
+            if (row == null || column == null) continue;
+            counts.computeIfAbsent(row, key -> new LinkedHashMap<>()).merge(column, 1L, Long::sum);
+        }
+        return crossFromCounts(dataset.getId(), rowField, columnField, counts);
+    }
+
+    /** Completa las celdas en cero y calcula porcentajes por fila para ambas rutas de consulta. */
+    static CrossTabulationDto crossFromCounts(UUID datasetId, String rowField, String columnField,
+                                              Map<String, Map<String, Long>> raw) {
+        List<String> rows = raw.keySet().stream().sorted().toList();
+        List<String> columns = raw.values().stream().flatMap(values -> values.keySet().stream()).distinct().sorted().toList();
         Map<String, Map<String, Long>> counts = new LinkedHashMap<>();
         Map<String, Map<String, Double>> percentages = new LinkedHashMap<>();
-        for (String row : rowCategories) {
+        long total = 0;
+        for (String row : rows) {
             Map<String, Long> rowCounts = new LinkedHashMap<>();
-            Map<String, Double> rowPercentages = new LinkedHashMap<>();
-            long rowTotal = usable.stream()
-                    .map(r -> canonicalizeCategoryValue(rowField, value(r, rowField)))
-                    .filter(Objects::nonNull)
-                    .filter(candidate -> row.equals(candidate))
-                    .count();
-            for (String column : columnCategories) {
-                long count = usable.stream()
-                        .filter(r -> row.equals(canonicalizeCategoryValue(rowField, value(r, rowField))))
-                        .filter(r -> column.equals(canonicalizeCategoryValue(columnField, value(r, columnField))))
-                        .count();
-                rowCounts.put(column, count);
-                rowPercentages.put(column, DescriptiveStatistics.percentageOrZero(count, rowTotal, 2));
-            }
+            for (String column : columns) rowCounts.put(column, raw.get(row).getOrDefault(column, 0L));
+            long rowTotal = rowCounts.values().stream().mapToLong(Long::longValue).sum();
+            total += rowTotal;
             counts.put(row, rowCounts);
-            percentages.put(row, rowPercentages);
+            percentages.put(row, DescriptiveStatistics.percentages(rowCounts, rowTotal, 2));
         }
-        return new CrossTabulationDto(dataset.getId(), rowField, columnField, usable.size(), rowCategories,
-                columnCategories, counts, percentages,
-                usable.size() < MINIMUM_SAMPLE_SIZE);
+        return new CrossTabulationDto(datasetId, rowField, columnField, total, rows, columns,
+                counts, percentages, total < MINIMUM_SAMPLE_SIZE);
     }
 
     /** Un cruce inferencial y el tamaño de la población ya filtrada que le dio origen. */
@@ -787,16 +768,28 @@ public class AnalyticsService {
     }
 
     private CategoryDistributionDto multiDistribution(String field, List<String> values) {
-        List<String> options = values.stream()
-                .flatMap(value -> splitMultiValue(value).stream())
-                .map(option -> canonicalMultiOption(field, option))
-                .filter(value -> !value.isBlank()).toList();
-        Map<String, Long> counts = options.stream()
-                .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
         List<String> catalog = multiOptionCatalog(field);
+        Map<String, String> labels = new LinkedHashMap<>();
+        catalog.forEach(option -> labels.put(normalize(option), option));
+        Map<String, Long> counts = new LinkedHashMap<>();
+        long respondents = 0;
+        for (String value : values) {
+            List<String> options = uniqueOptions(field, value, labels);
+            if (options.isEmpty()) continue;
+            respondents++;
+            options.forEach(option -> counts.merge(option, 1L, Long::sum));
+        }
         catalog.forEach(option -> counts.putIfAbsent(option, 0L));
-        Map<String, Double> percentages = DescriptiveStatistics.percentages(counts, values.size(), 2);
-        return new CategoryDistributionDto(values.size(), counts, percentages);
+        return new CategoryDistributionDto(respondents, counts, DescriptiveStatistics.percentages(counts, respondents, 2));
+    }
+
+    /** Una persona solo aporta una mención por opción, incluso si marcó dos etiquetas equivalentes. */
+    private List<String> uniqueOptions(String field, String value, Map<String, String> labels) {
+        return splitMultiValue(value).stream()
+                .filter(this::isAnalyticValue)
+                .map(option -> canonicalMultiOption(field, option))
+                .map(option -> labels.computeIfAbsent(normalize(option), key -> option))
+                .distinct().toList();
     }
 
     /**
@@ -806,7 +799,7 @@ public class AnalyticsService {
     private String canonicalMultiOption(String field, String option) {
         String text = option == null ? "" : option.trim();
         if (text.isBlank()) return "";
-        if (!"area_trabajo".equals(field)) return text;
+        if (!"area_trabajo".equals(field)) return canonicalizeCategoryValue(field, text);
         String normalized = normalize(text);
         if (normalized.matches("sistemas?")) return "Sistemas";
         if (normalized.contains("desarrollo") || normalized.contains("software")) return "Desarrollo de software";
@@ -853,6 +846,7 @@ public class AnalyticsService {
     }
 
     private List<String> splitMultiValue(String value) {
+        if ("[]".equals(value.trim())) return List.of();
         List<String> options = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         int parenthesesDepth = 0;
@@ -861,7 +855,7 @@ public class AnalyticsService {
             if (character == '(') parenthesesDepth++;
             if (character == ')' && parenthesesDepth > 0) parenthesesDepth--;
 
-            boolean explicitSeparator = character == ';' || character == '\n' || character == '\r';
+            boolean explicitSeparator = character == ';' || character == '|' || character == '\n' || character == '\r';
             int next = index + 1;
             while (next < value.length() && Character.isWhitespace(value.charAt(next))) next++;
             boolean commaSeparator = character == ',' && parenthesesDepth == 0 && next < value.length()

@@ -1,0 +1,234 @@
+[
+ {
+  "id": "manuscrito",
+  "nombre": "Ejemplo del docente",
+  "tabla": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  "comprobaciones": [
+   {
+    "dato": "χ² publicado frente al servicio del sistema",
+    "esperado": 5.0,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "χ² calculado",
+    "esperado": 5.000000000000001,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "gl",
+    "esperado": 6,
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de χ²",
+    "esperado": 0.5438131158833297,
+    "tolerancia": 0.001
+   },
+   {
+    "dato": "prueba elegida",
+    "esperado": "Fisher-Freeman-Halton (Monte Carlo)",
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p: réplica exacta de la simulación",
+    "esperado": 0.890711,
+    "tolerancia": 5e-07
+   }
+  ]
+ },
+ {
+  "id": "act2_t22",
+  "nombre": "Tabla de referencia R1",
+  "tabla": [
+   [
+    8,
+    35
+   ],
+   [
+    10,
+    26
+   ]
+  ],
+  "comprobaciones": [
+   {
+    "dato": "χ² publicado frente al servicio del sistema",
+    "esperado": 0.94,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "χ² calculado",
+    "esperado": 0.9371961235603379,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "gl",
+    "esperado": 1,
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de χ²",
+    "esperado": 0.3329999716169411,
+    "tolerancia": 0.001
+   },
+   {
+    "dato": "prueba elegida",
+    "esperado": "Chi-cuadrado de Pearson",
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de la prueba elegida",
+    "esperado": 0.3329999716169411,
+    "tolerancia": 0.001
+   }
+  ]
+ },
+ {
+  "id": "act2_t23",
+  "nombre": "Tabla de referencia R2",
+  "tabla": [
+   [
+    21,
+    36
+   ],
+   [
+    0,
+    43
+   ]
+  ],
+  "comprobaciones": [
+   {
+    "dato": "χ² publicado frente al servicio del sistema",
+    "esperado": 20.05,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "χ² calculado",
+    "esperado": 20.05329780146569,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "gl",
+    "esperado": 1,
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de χ²",
+    "esperado": 7.5313545505590046e-06,
+    "tolerancia": 0.001
+   },
+   {
+    "dato": "prueba elegida",
+    "esperado": "Chi-cuadrado de Pearson",
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de la prueba elegida",
+    "esperado": 7.5313545505590046e-06,
+    "tolerancia": 0.001
+   }
+  ]
+ },
+ {
+  "id": "C1b",
+  "nombre": "C1 con corte en Bs 5.000",
+  "tabla": [
+   [
+    64,
+    23
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "comprobaciones": [
+   {
+    "dato": "χ² calculado",
+    "esperado": 5.278751948123146,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "gl",
+    "esperado": 1,
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de χ²",
+    "esperado": 0.02158721649366113,
+    "tolerancia": 0.001
+   },
+   {
+    "dato": "prueba elegida",
+    "esperado": "Chi-cuadrado de Pearson",
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de la prueba elegida",
+    "esperado": 0.02158721649366113,
+    "tolerancia": 0.001
+   }
+  ]
+ },
+ {
+  "id": "C2b",
+  "nombre": "C2 agrupado 2×2",
+  "tabla": [
+   [
+    3,
+    66
+   ],
+   [
+    5,
+    24
+   ]
+  ],
+  "comprobaciones": [
+   {
+    "dato": "χ² calculado",
+    "esperado": 4.527786106946526,
+    "tolerancia": 0.01
+   },
+   {
+    "dato": "gl",
+    "esperado": 1,
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p de χ²",
+    "esperado": 0.03334873328996542,
+    "tolerancia": 0.001
+   },
+   {
+    "dato": "prueba elegida",
+    "esperado": "Fisher exacta",
+    "tolerancia": 0.0
+   },
+   {
+    "dato": "p exacto",
+    "esperado": 0.04733176845346247,
+    "tolerancia": 0.001
+   }
+  ]
+ }
+]

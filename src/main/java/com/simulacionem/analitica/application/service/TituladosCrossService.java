@@ -66,7 +66,7 @@ public class TituladosCrossService {
         }
         // La base es la tabla que realmente se analiza: las categorías excluidas cuentan como excluidas.
         return new CrossTabulationDto(source.datasetId(), source.rowField(), source.columnField(), total,
-                rows, columns, counts, percentages, source.smallSample());
+                rows, columns, counts, percentages, total < AnalysisRules.MINIMUM_DESCRIPTIVE_SAMPLE);
     }
 
     private static List<String> ordered(Variable variable, List<String> present) {

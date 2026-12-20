@@ -1,0 +1,655 @@
+[
+ {
+  "id": "G1",
+  "titulo": "Estado laboral",
+  "base": 148,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Trabaja en una organización",
+    "conteo": 108,
+    "porcentaje": 72.97297297297297
+   },
+   {
+    "categoria": "Emprendimiento propio",
+    "conteo": 15,
+    "porcentaje": 10.135135135135135
+   },
+   {
+    "categoria": "En búsqueda laboral",
+    "conteo": 25,
+    "porcentaje": 16.89189189189189
+   }
+  ]
+ },
+ {
+  "id": "G2",
+  "titulo": "Tiempo hasta el primer empleo",
+  "base": 101,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Menos de 1 mes",
+    "conteo": 10,
+    "porcentaje": 9.900990099009901
+   },
+   {
+    "categoria": "Entre 1 - 4 meses",
+    "conteo": 14,
+    "porcentaje": 13.861386138613861
+   },
+   {
+    "categoria": "Entre 4 - 8 meses",
+    "conteo": 6,
+    "porcentaje": 5.9405940594059405
+   },
+   {
+    "categoria": "Entre 8 - 12 meses",
+    "conteo": 13,
+    "porcentaje": 12.871287128712872
+   },
+   {
+    "categoria": "Más de 12 meses",
+    "conteo": 5,
+    "porcentaje": 4.9504950495049505
+   },
+   {
+    "categoria": "Ya trabajaba antes de titularse",
+    "conteo": 53,
+    "porcentaje": 52.475247524752476
+   }
+  ]
+ },
+ {
+  "id": "G3",
+  "titulo": "Pertinencia del trabajo con la formación",
+  "base": 108,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Totalmente en desacuerdo",
+    "conteo": 5,
+    "porcentaje": 4.62962962962963
+   },
+   {
+    "categoria": "En desacuerdo",
+    "conteo": 5,
+    "porcentaje": 4.62962962962963
+   },
+   {
+    "categoria": "De acuerdo",
+    "conteo": 56,
+    "porcentaje": 51.851851851851855
+   },
+   {
+    "categoria": "Totalmente de acuerdo",
+    "conteo": 42,
+    "porcentaje": 38.888888888888886
+   }
+  ]
+ },
+ {
+  "id": "G4",
+  "titulo": "Valoración global de la formación",
+  "base": 147,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Totalmente en desacuerdo",
+    "conteo": 5,
+    "porcentaje": 3.401360544217687
+   },
+   {
+    "categoria": "En desacuerdo",
+    "conteo": 33,
+    "porcentaje": 22.448979591836736
+   },
+   {
+    "categoria": "De acuerdo",
+    "conteo": 98,
+    "porcentaje": 66.66666666666667
+   },
+   {
+    "categoria": "Totalmente de acuerdo",
+    "conteo": 11,
+    "porcentaje": 7.482993197278912
+   }
+  ]
+ },
+ {
+  "id": "G5",
+  "titulo": "Concordancia formación–requerimientos",
+  "base": 147,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Totalmente en desacuerdo",
+    "conteo": 5,
+    "porcentaje": 3.401360544217687
+   },
+   {
+    "categoria": "En desacuerdo",
+    "conteo": 51,
+    "porcentaje": 34.69387755102041
+   },
+   {
+    "categoria": "De acuerdo",
+    "conteo": 85,
+    "porcentaje": 57.82312925170068
+   },
+   {
+    "categoria": "Totalmente de acuerdo",
+    "conteo": 6,
+    "porcentaje": 4.081632653061225
+   }
+  ]
+ },
+ {
+  "id": "G7",
+  "titulo": "Interés en posgrado",
+  "base": 148,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Sí",
+    "conteo": 123,
+    "porcentaje": 83.10810810810811
+   },
+   {
+    "categoria": "No",
+    "conteo": 25,
+    "porcentaje": 16.89189189189189
+   }
+  ]
+ },
+ {
+  "id": "G8",
+  "titulo": "Organización preferida para el posgrado",
+  "base": 123,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "DIRECCIÓN DE POSGRADO FCyT",
+    "conteo": 38,
+    "porcentaje": 30.89430894308943
+   },
+   {
+    "categoria": "UNIVERSIDADES INTERNACIONALES",
+    "conteo": 31,
+    "porcentaje": 25.203252032520325
+   },
+   {
+    "categoria": "UNIVERSIDADES PÚBLICAS NACIONALES",
+    "conteo": 17,
+    "porcentaje": 13.821138211382113
+   },
+   {
+    "categoria": "ESCUELA UNIVERSITARIA DE POSGRADO (EUPG)",
+    "conteo": 13,
+    "porcentaje": 10.56910569105691
+   },
+   {
+    "categoria": "OTRO",
+    "conteo": 11,
+    "porcentaje": 8.94308943089431
+   },
+   {
+    "categoria": "UNIVERSIDADES PRIVADAS NACIONALES",
+    "conteo": 10,
+    "porcentaje": 8.130081300813009
+   },
+   {
+    "categoria": "IBNORCA",
+    "conteo": 3,
+    "porcentaje": 2.4390243902439024
+   }
+  ]
+ },
+ {
+  "id": "G9",
+  "titulo": "Área de interés para el posgrado",
+  "base": 123,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Inteligencia artificial",
+    "conteo": 54,
+    "porcentaje": 43.90243902439025
+   },
+   {
+    "categoria": "Ingeniería de software",
+    "conteo": 29,
+    "porcentaje": 23.577235772357724
+   },
+   {
+    "categoria": "Redes de datos y seguridad",
+    "conteo": 25,
+    "porcentaje": 20.32520325203252
+   },
+   {
+    "categoria": "Base de datos",
+    "conteo": 10,
+    "porcentaje": 8.130081300813009
+   },
+   {
+    "categoria": "Robótica",
+    "conteo": 5,
+    "porcentaje": 4.065040650406504
+   }
+  ]
+ },
+ {
+  "id": "G10",
+  "titulo": "Formación complementaria",
+  "base": 148,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Sí",
+    "conteo": 98,
+    "porcentaje": 66.21621621621621
+   },
+   {
+    "categoria": "No",
+    "conteo": 50,
+    "porcentaje": 33.78378378378378
+   }
+  ]
+ },
+ {
+  "id": "G11",
+  "titulo": "Nivel más alto de formación cursada",
+  "base": 98,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Diplomado",
+    "conteo": 66,
+    "porcentaje": 67.34693877551021
+   },
+   {
+    "categoria": "Especialidad",
+    "conteo": 3,
+    "porcentaje": 3.061224489795918
+   },
+   {
+    "categoria": "Maestría",
+    "conteo": 27,
+    "porcentaje": 27.551020408163264
+   },
+   {
+    "categoria": "Doctorado",
+    "conteo": 2,
+    "porcentaje": 2.0408163265306123
+   }
+  ]
+ },
+ {
+  "id": "G12",
+  "titulo": "Fuente de financiamiento de lo cursado",
+  "base": 98,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Recursos propios",
+    "conteo": 90,
+    "porcentaje": 91.83673469387755
+   },
+   {
+    "categoria": "Beca parcial",
+    "conteo": 5,
+    "porcentaje": 5.1020408163265305
+   },
+   {
+    "categoria": "Beca total",
+    "conteo": 3,
+    "porcentaje": 3.061224489795918
+   }
+  ]
+ },
+ {
+  "id": "G13a",
+  "titulo": "Aspectos útiles de la Carrera",
+  "base": 148,
+  "multiple": true,
+  "categorias": [
+   {
+    "categoria": "El desarrollo de habilidades analíticas y de resolución de problemas.",
+    "conteo": 82,
+    "porcentaje": 55.4054054054054
+   },
+   {
+    "categoria": "La aplicación práctica de conceptos teóricos en proyectos reales.",
+    "conteo": 66,
+    "porcentaje": 44.5945945945946
+   },
+   {
+    "categoria": "La colaboración de equipos multidisciplinarios para resolver problemas complejos.",
+    "conteo": 62,
+    "porcentaje": 41.891891891891895
+   },
+   {
+    "categoria": "La enseñanza de herramientas y software específico de la industria.",
+    "conteo": 50,
+    "porcentaje": 33.78378378378378
+   },
+   {
+    "categoria": "La oportunidad de realizar pasantías o prácticas profesionales.",
+    "conteo": 45,
+    "porcentaje": 30.405405405405407
+   },
+   {
+    "categoria": "La distribución de los horarios de clases.",
+    "conteo": 32,
+    "porcentaje": 21.62162162162162
+   }
+  ]
+ },
+ {
+  "id": "G13b",
+  "titulo": "Aspectos que deben mejorar",
+  "base": 148,
+  "multiple": true,
+  "categorias": [
+   {
+    "categoria": "Actualización constante del plan de estudios para atender tendencias actuales.",
+    "conteo": 106,
+    "porcentaje": 71.62162162162163
+   },
+   {
+    "categoria": "Mayor relacionamiento del estudiante con las empresas por medio de práctica profesionales.",
+    "conteo": 92,
+    "porcentaje": 62.16216216216216
+   },
+   {
+    "categoria": "Mayor integración de la teoría con aplicaciones prácticas en el plan de estudios.",
+    "conteo": 88,
+    "porcentaje": 59.45945945945946
+   },
+   {
+    "categoria": "Ofrecimiento de más opciones de especialización.",
+    "conteo": 78,
+    "porcentaje": 52.7027027027027
+   },
+   {
+    "categoria": "Incremento de actividades extracurriculares (Investigación, servicio social, etc)",
+    "conteo": 55,
+    "porcentaje": 37.16216216216216
+   },
+   {
+    "categoria": "La distribución de horarios de clases. (Horario para trabajadores, módulos virtuales, etc)",
+    "conteo": 46,
+    "porcentaje": 31.08108108108108
+   }
+  ]
+ },
+ {
+  "id": "G14a",
+  "titulo": "Asignaturas que dieron ventaja",
+  "base": 148,
+  "multiple": true,
+  "categorias": [
+   {
+    "categoria": "Base de Datos",
+    "conteo": 140,
+    "porcentaje": 94.5945945945946
+   },
+   {
+    "categoria": "T.I.S.",
+    "conteo": 110,
+    "porcentaje": 74.32432432432432
+   },
+   {
+    "categoria": "Redes de Computadora",
+    "conteo": 107,
+    "porcentaje": 72.29729729729729
+   },
+   {
+    "categoria": "Planificación de Proyectos y Gestión",
+    "conteo": 81,
+    "porcentaje": 54.729729729729726
+   },
+   {
+    "categoria": "Electivas",
+    "conteo": 75,
+    "porcentaje": 50.67567567567568
+   },
+   {
+    "categoria": "Inteligencia Artificial",
+    "conteo": 70,
+    "porcentaje": 47.2972972972973
+   },
+   {
+    "categoria": "Introducción",
+    "conteo": 65,
+    "porcentaje": 43.91891891891892
+   },
+   {
+    "categoria": "Tecnologia Redes Avanzadas",
+    "conteo": 62,
+    "porcentaje": 41.891891891891895
+   },
+   {
+    "categoria": "Básicas (Física, Calculo, Algebras)",
+    "conteo": 30,
+    "porcentaje": 20.27027027027027
+   }
+  ]
+ },
+ {
+  "id": "G14b",
+  "titulo": "Asignaturas poco útiles",
+  "base": 148,
+  "multiple": true,
+  "categorias": [
+   {
+    "categoria": "Aplic. Interactivas para Televisión Digital",
+    "conteo": 72,
+    "porcentaje": 48.648648648648646
+   },
+   {
+    "categoria": "Básicas (Física, Calculo, Algebras)",
+    "conteo": 69,
+    "porcentaje": 46.62162162162162
+   },
+   {
+    "categoria": "Contabilidad Básica",
+    "conteo": 66,
+    "porcentaje": 44.5945945945946
+   },
+   {
+    "categoria": "Telefonía IP",
+    "conteo": 58,
+    "porcentaje": 39.189189189189186
+   },
+   {
+    "categoria": "Web Semánticas",
+    "conteo": 48,
+    "porcentaje": 32.432432432432435
+   },
+   {
+    "categoria": "Robótica",
+    "conteo": 46,
+    "porcentaje": 31.08108108108108
+   },
+   {
+    "categoria": "Taller de Programación en Bajo Nivel",
+    "conteo": 46,
+    "porcentaje": 31.08108108108108
+   },
+   {
+    "categoria": "Teoría de Autómatas y Leng. Formales",
+    "conteo": 41,
+    "porcentaje": 27.7027027027027
+   },
+   {
+    "categoria": "Graficación por Computadora",
+    "conteo": 40,
+    "porcentaje": 27.027027027027028
+   },
+   {
+    "categoria": "Teoría de Grafos",
+    "conteo": 34,
+    "porcentaje": 22.972972972972972
+   },
+   {
+    "categoria": "Programación Funcional",
+    "conteo": 16,
+    "porcentaje": 10.81081081081081
+   }
+  ]
+ },
+ {
+  "id": "G15a",
+  "titulo": "Contrató en los últimos 5 años",
+  "base": 53,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Sí",
+    "conteo": 42,
+    "porcentaje": 79.24528301886792
+   },
+   {
+    "categoria": "No",
+    "conteo": 11,
+    "porcentaje": 20.754716981132077
+   }
+  ]
+ },
+ {
+  "id": "G15b",
+  "titulo": "Posibilidad de contratar",
+  "base": 53,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Sí, dependiendo del crecimiento o nuevos proyectos de la organización",
+    "conteo": 27,
+    "porcentaje": 50.943396226415096
+   },
+   {
+    "categoria": "Sí, existe una alta probabilidad de contratación",
+    "conteo": 16,
+    "porcentaje": 30.18867924528302
+   },
+   {
+    "categoria": "No se tiene prevista la contratación actualmente",
+    "conteo": 10,
+    "porcentaje": 18.867924528301888
+   }
+  ]
+ },
+ {
+  "id": "G16",
+  "titulo": "Nivel de formación demandado",
+  "base": 53,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Licenciatura",
+    "conteo": 38,
+    "porcentaje": 71.69811320754717
+   },
+   {
+    "categoria": "Diplomado",
+    "conteo": 4,
+    "porcentaje": 7.547169811320755
+   },
+   {
+    "categoria": "Especialidad",
+    "conteo": 8,
+    "porcentaje": 15.09433962264151
+   },
+   {
+    "categoria": "Maestría",
+    "conteo": 3,
+    "porcentaje": 5.660377358490566
+   }
+  ]
+ },
+ {
+  "id": "E1",
+  "titulo": "Tipo de organización",
+  "base": 53,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Privado",
+    "conteo": 40,
+    "porcentaje": 75.47169811320755
+   },
+   {
+    "categoria": "Público",
+    "conteo": 13,
+    "porcentaje": 24.528301886792452
+   }
+  ]
+ },
+ {
+  "id": "E2",
+  "titulo": "Medio de convocatoria",
+  "base": 53,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Internet y Redes sociales",
+    "conteo": 28,
+    "porcentaje": 52.83018867924528
+   },
+   {
+    "categoria": "Otros",
+    "conteo": 8,
+    "porcentaje": 15.09433962264151
+   },
+   {
+    "categoria": "Postulación competitiva (convocatorias públicas y privadas)",
+    "conteo": 8,
+    "porcentaje": 15.09433962264151
+   },
+   {
+    "categoria": "Recomendación de terceros",
+    "conteo": 5,
+    "porcentaje": 9.433962264150944
+   },
+   {
+    "categoria": "Medios escritos y audiovisuales",
+    "conteo": 2,
+    "porcentaje": 3.7735849056603774
+   },
+   {
+    "categoria": "Oferta profesional personal",
+    "conteo": 2,
+    "porcentaje": 3.7735849056603774
+   }
+  ]
+ },
+ {
+  "id": "G6",
+  "titulo": "Opinión sobre el posgrado de la FCyT (encabezado con corchetes)",
+  "base": 148,
+  "multiple": false,
+  "categorias": [
+   {
+    "categoria": "Totalmente en desacuerdo",
+    "conteo": 17,
+    "porcentaje": 11.486486486486486
+   },
+   {
+    "categoria": "En desacuerdo",
+    "conteo": 26,
+    "porcentaje": 17.56756756756757
+   },
+   {
+    "categoria": "De acuerdo",
+    "conteo": 94,
+    "porcentaje": 63.513513513513516
+   },
+   {
+    "categoria": "Totalmente de acuerdo",
+    "conteo": 11,
+    "porcentaje": 7.4324324324324325
+   }
+  ]
+ }
+]

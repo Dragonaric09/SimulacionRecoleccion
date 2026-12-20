@@ -15,6 +15,7 @@ import type { AnalyticsSummary, CategoryDistribution } from './api'
 import type { Competence, EmploymentProfile } from './shared/analyticsTypes'
 import { useDatasetContext } from '@/app/DatasetContext'
 import { navigate } from '@/app/navigation'
+import { firstEmploymentResponses } from './employment/employmentHelpers'
 import { sentenceCaseLabel } from './shared/analyticsFormatters'
 import { useTituladosFilterQuery } from './shared/tituladosFilterStorage'
 
@@ -91,8 +92,9 @@ export function TituladosSummaryPage({ printAll = false }: { printAll?: boolean 
     undefined,
     profile?.cohortPoints,
   )
-  const firstEmployment = summary?.distributions.es_primer_empleo
-  const firstEmploymentYes = firstEmployment ? booleanCount(firstEmployment, true) : null
+  const { yes: firstEmploymentYes, total: firstEmploymentTotal } = firstEmploymentResponses(
+    summary?.distributions ?? {},
+  )
   const weakest = competences.length
     ? competences.reduce((current, item) => (item.average < current.average ? item : current))
     : null
@@ -111,7 +113,9 @@ export function TituladosSummaryPage({ printAll = false }: { printAll?: boolean 
           </p>
         </div>
       </div>
-      {summary && !printAll && <FilterToolbar summary={summary} onQueryChange={setFilterQuery} />}
+      {summary && summary.datasetId === datasetId && !printAll && (
+        <FilterToolbar summary={summary} onQueryChange={setFilterQuery} />
+      )}
       {loading && (
         <StatusPanel
           kind="loading"
@@ -129,7 +133,7 @@ export function TituladosSummaryPage({ printAll = false }: { printAll?: boolean 
           description="Importa un CSV de titulados desde Cargar datos para ver este resumen."
         />
       )}
-      {summary && (
+      {summary && summary.datasetId === datasetId && !loading && !error && (
         <>
           {summary.smallSample && (
             <StatusPanel
@@ -170,11 +174,11 @@ export function TituladosSummaryPage({ printAll = false }: { printAll?: boolean 
               />
               <KpiCard
                 label="Siguen en su primer empleo"
-                value={firstEmploymentYes == null ? '—' : `${firstEmploymentYes} de ${occupied}`}
+                value={firstEmploymentTotal ? `${firstEmploymentYes} de ${firstEmploymentTotal}` : '—'}
                 detail={
-                  firstEmploymentYes == null
-                    ? 'Sin respuestas'
-                    : `${formatPercent(firstEmploymentYes, occupied)} · base: ${occupied} con empleo`
+                  firstEmploymentTotal
+                    ? `${formatPercent(firstEmploymentYes, firstEmploymentTotal)} de las respuestas válidas`
+                    : 'Sin respuestas válidas'
                 }
                 icon={BriefcaseBusiness}
                 tone="titulados"
@@ -768,13 +772,6 @@ function summaryLaborLabel(label: string) {
     normalized.includes('sin empleo')
     ? 'Sin empleo'
     : sentenceCaseLabel(label)
-}
-function booleanCount(distribution: CategoryDistribution, expected: boolean) {
-  const target = expected ? ['true', 'sí', 'si'] : ['false', 'no']
-  const key = Object.keys(distribution.counts).find((label) =>
-    target.includes(label.toLocaleLowerCase('es-BO')),
-  )
-  return key ? distribution.counts[key] : 0
 }
 
 function graduationYearRange(

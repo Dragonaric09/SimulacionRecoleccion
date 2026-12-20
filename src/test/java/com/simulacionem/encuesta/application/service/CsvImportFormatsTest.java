@@ -1,6 +1,8 @@
 package com.simulacionem.encuesta.application.service;
 
 import com.simulacionem.SimulacionEmApplication;
+import com.simulacionem.analitica.application.service.AnalyticsService;
+import com.simulacionem.analitica.application.service.TituladosFilter;
 import com.simulacionem.encuesta.application.dto.ImportIssueDto;
 import com.simulacionem.encuesta.application.dto.ImportReportDto;
 import com.simulacionem.encuesta.infrastructure.persistence.repository.DatasetImportRepository;
@@ -30,6 +32,9 @@ class CsvImportFormatsTest {
 
     @Autowired
     private CsvImportService service;
+
+    @Autowired
+    private AnalyticsService analytics;
 
     @Autowired
     private DatasetImportRepository datasets;
@@ -62,6 +67,18 @@ class CsvImportFormatsTest {
             assertThat(value(id, 1, "area_trabajo")).isEqualTo("Desarrollo; Computo");
             assertThat(value(id, 1, "sector_trabajo")).isEqualTo("Privado");
             assertThat(value(id, 3, "anios_desempleo")).isEqualTo("0.5");
+            var dashboard = analytics.employmentDashboard(id, TituladosFilter.none());
+            var previous = dashboard.unemploymentSummary().distributions().get("experiencia_laboral_previa");
+            assertThat(previous.validCount()).isEqualTo(1);
+            assertThat(previous.counts()).containsOnlyKeys("Sí").containsEntry("Sí", 1L);
+            assertThat(analytics.unemploymentSummary(id).distributions().get("experiencia_laboral_previa"))
+                    .isEqualTo(previous);
+            assertThat(analytics.cross(id, "genero", "experiencia_laboral_previa").validCount()).isEqualTo(1);
+            var cross = analytics.cross(id, "genero", "situacion_laboral_actual");
+            assertThat(cross).isEqualTo(analytics.crossForAnalysis(id, "genero", "situacion_laboral_actual",
+                    TituladosFilter.none()).cross());
+            assertThat(cross.counts().get("Mujer")).containsEntry("En búsqueda laboral", 0L);
+            assertThat(cross.percentages().get("Hombre")).containsEntry("En búsqueda laboral", 50.0);
         } finally {
             if (report.datasetId() != null) datasets.deleteById(report.datasetId());
         }

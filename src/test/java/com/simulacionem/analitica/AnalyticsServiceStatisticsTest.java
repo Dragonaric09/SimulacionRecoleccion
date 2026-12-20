@@ -27,6 +27,67 @@ import static org.mockito.Mockito.when;
 
 class AnalyticsServiceStatisticsTest {
     @Test
+    void cuentaUnaVezPorPersonaYConservaLasComasInternas() {
+        UUID id = UUID.randomUUID();
+        AnalyticsService analytics = titulados(id, List.of(
+                Map.of("asignaturas_ventaja", "Tecnologia Redes Avanzadas; Tecnología Redes Avanzadas; Básicas (Física, Calculo, Algebras)",
+                        "interes_posgrado", true, "area_posgrado_interes", "IA; Inteligencia artificial; Robótica"),
+                Map.of("asignaturas_ventaja", "BASE DE DATOS; Base de Datos",
+                        "interes_posgrado", true, "area_posgrado_interes", "IA;"),
+                Map.of("asignaturas_ventaja", "; ;", "interes_posgrado", true, "area_posgrado_interes", "No sabe;")));
+
+        var distributions = analytics.summary(id, "TITULADOS", List.of("asignaturas_ventaja", "area_posgrado_interes")).distributions();
+        var courses = distributions.get("asignaturas_ventaja");
+        assertThat(courses.validCount()).isEqualTo(2);
+        assertThat(courses.counts()).containsEntry("Tecnología Redes Avanzadas", 1L)
+                .containsEntry("Básicas (Física, Calculo, Algebras)", 1L).containsEntry("Base de Datos", 1L)
+                .doesNotContainKeys("Tecnologia Redes Avanzadas", "BASE DE DATOS");
+        assertThat(courses.percentages()).containsEntry("Base de Datos", 50.0);
+        var areas = distributions.get("area_posgrado_interes");
+        assertThat(areas.validCount()).isEqualTo(2);
+        assertThat(areas.counts()).containsExactlyInAnyOrderEntriesOf(Map.of("Inteligencia artificial", 2L, "Robótica", 1L));
+        var rows = analytics.exploratoryRows(id, null, "area_posgrado_interes", "genero", "anios_vida_profesional").rows();
+        assertThat(rows.get(0).x()).isEqualTo("Inteligencia artificial; Robótica");
+        assertThat(rows.get(1).x()).isEqualTo("Inteligencia artificial");
+        assertThat(rows.get(2).x()).isNull();
+    }
+
+    @Test
+    void usaLasMismasRamasEnResumenCruceYExploratorio() {
+        UUID id = UUID.randomUUID();
+        AnalyticsService analytics = titulados(id, List.of(
+                Map.of("genero", "Mujer", "situacion_laboral_actual", "Emprendimiento propio",
+                        "satisfaccion_emprendimiento", "Satisfecho", "tiene_formacion_complementaria", true,
+                        "financiamiento_posgrado_cursado", "Recursos propios"),
+                Map.of("genero", "Hombre", "situacion_laboral_actual", "En búsqueda laboral",
+                        "satisfaccion_emprendimiento", "Insatisfecho", "tiene_formacion_complementaria", false,
+                        "financiamiento_posgrado_cursado", "Beca total", "es_primer_empleo", true)));
+
+        for (String field : List.of("satisfaccion_emprendimiento", "financiamiento_posgrado_cursado", "es_primer_empleo")) {
+            long expected = field.equals("es_primer_empleo") ? 0 : 1;
+            assertThat(analytics.summary(id, "TITULADOS", List.of(field)).distributions().get(field).validCount()).isEqualTo(expected);
+            assertThat(analytics.cross(id, "genero", field).validCount()).isEqualTo(expected);
+            var scope = analytics.crossForAnalysis(id, field, "genero", null);
+            assertThat(scope.validResponses()).isEqualTo(2);
+            assertThat(scope.cross().validCount()).isEqualTo(expected);
+            var exploratory = analytics.exploratoryRows(id, null, "genero", field, "anios_vida_profesional");
+            assertThat(exploratory.rows().get(1).yApplies()).isFalse();
+        }
+    }
+
+    private AnalyticsService titulados(UUID id, List<Map<String, Object>> payloads) {
+        DatasetImportEntity dataset = mock(DatasetImportEntity.class);
+        when(dataset.getSurveyType()).thenReturn("TITULADOS");
+        when(dataset.getId()).thenReturn(id);
+        DatasetImportRepository datasets = mock(DatasetImportRepository.class);
+        SurveyResponseRepository responses = mock(SurveyResponseRepository.class);
+        when(datasets.findById(id)).thenReturn(Optional.of(dataset));
+        when(responses.findByDataset_IdAndResponseStatus(id, "VALIDA")).thenReturn(IntStream.range(0, payloads.size())
+                .mapToObj(i -> new SurveyResponseEntity(dataset, "TITULADOS", i + 1, "VALIDA", payloads.get(i))).toList());
+        return new AnalyticsService(datasets, responses, mock(CompetenceRatingRepository.class));
+    }
+
+    @Test
     void ignoraValoresNulosAlConstruirPerfilDeEmpleabilidad() {
         UUID datasetId = UUID.randomUUID();
         DatasetImportEntity dataset = mock(DatasetImportEntity.class);
@@ -148,7 +209,7 @@ class AnalyticsServiceStatisticsTest {
         when(dataset.getId()).thenReturn(datasetId);
         List<SurveyResponseEntity> rows = List.of(
                 new SurveyResponseEntity(dataset, "TITULADOS", 1, "VALIDA",
-                        Map.of("situacion_laboral_actual", "Trabaja en una organización", "area_trabajo", "TI, Desarrollo")),
+                        Map.of("situacion_laboral_actual", "Trabaja en una organización", "area_trabajo", "TI, Desarrollo | Cómputo")),
                 new SurveyResponseEntity(dataset, "TITULADOS", 2, "VALIDA",
                         Map.of("situacion_laboral_actual", "Trabaja en una organización", "area_trabajo", "Tecnología, Desarrollo de software")),
                 new SurveyResponseEntity(dataset, "TITULADOS", 3, "VALIDA",

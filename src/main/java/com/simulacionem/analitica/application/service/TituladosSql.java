@@ -197,32 +197,13 @@ public class TituladosSql {
         MapSqlParameterSource params = new MapSqlParameterSource("datasetId", datasetId)
                 .addValue("rowField", rowField).addValue("columnField", columnField);
         Map<String, Map<String, Long>> raw = new LinkedHashMap<>();
-        jdbc.query(sql, params, (org.springframework.jdbc.core.RowCallbackHandler) rs -> raw
-                .computeIfAbsent(rs.getString("row_value"), key -> new LinkedHashMap<>())
-                .put(rs.getString("column_value"), rs.getLong("n")));
-        List<String> rows = raw.keySet().stream().sorted().toList();
-        List<String> columns = raw.values().stream().flatMap(values -> values.keySet().stream()).distinct().sorted().toList();
-        Map<String, Map<String, Double>> percentages = new LinkedHashMap<>();
-        long total = 0;
-        for (String row : rows) {
-            Map<String, Long> counts = raw.get(row);
-            long rowTotal = counts.values().stream().mapToLong(Long::longValue).sum();
-            total += rowTotal;
-            Map<String, Double> rowPercentages = new LinkedHashMap<>();
-            for (String column : columns) {
-                rowPercentages.put(column,
-                        DescriptiveStatistics.percentageOrZero(counts.getOrDefault(column, 0L), rowTotal, 2));
-            }
-            percentages.put(row, rowPercentages);
-        }
-        Map<String, Map<String, Long>> completeCounts = new LinkedHashMap<>();
-        for (String row : rows) {
-            Map<String, Long> counts = new LinkedHashMap<>();
-            for (String column : columns) counts.put(column, raw.get(row).getOrDefault(column, 0L));
-            completeCounts.put(row, counts);
-        }
-        return new CrossTabulationDto(datasetId, rowField, columnField, total, rows, columns,
-                completeCounts, percentages, total < AnalyticsService.MINIMUM_SAMPLE_SIZE);
+        jdbc.query(sql, params, (org.springframework.jdbc.core.RowCallbackHandler) rs -> {
+            String row = rs.getString("row_value");
+            String column = rs.getString("column_value");
+            if (!AnalysisRules.isAnalyticValue(row) || !AnalysisRules.isAnalyticValue(column)) return;
+            raw.computeIfAbsent(row.trim(), key -> new LinkedHashMap<>()).merge(column.trim(), rs.getLong("n"), Long::sum);
+        });
+        return AnalyticsService.crossFromCounts(datasetId, rowField, columnField, raw);
     }
 
     public record FieldSummary(String field, boolean numeric, long validCount, Map<String, Long> counts,

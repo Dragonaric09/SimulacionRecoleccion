@@ -57,7 +57,8 @@ import { downloadAnalyticsCsv, downloadDistributionCsv } from './shared/analytic
 import { EmploymentDistributionVariant, StackedRelevanceCard } from './employment/EmploymentCharts'
 import { MetricPanel } from './employment/EmploymentDistributionComponents'
 import {
-  booleanCount,
+  binaryResponses,
+  firstEmploymentResponses,
   countMatching,
   displayLaborLabel,
   formatPercentage,
@@ -156,7 +157,6 @@ export function EmploymentTabContent({
     return (
       <FirstEmploymentPanel
         summary={summary}
-        unemployed={unemployed}
         firstEmploymentSummary={firstEmploymentSummary}
       />
     )
@@ -302,19 +302,13 @@ function EntrepreneurshipDistribution({
 
 function FirstEmploymentPanel({
   summary,
-  unemployed,
   firstEmploymentSummary,
 }: {
   summary: AnalyticsSummary
-  unemployed: number | null
   firstEmploymentSummary: AnalyticsSummary | null
 }) {
-  const experience =
-    summary.distributions.es_primer_empleo ?? summary.distributions.primera_experiencia_laboral
+  const { yes: continued, total: employedTotal } = firstEmploymentResponses(summary.distributions)
   const timing = firstEmploymentSummary?.distributions.tiempo_primer_empleo
-  const employedTotal = Math.max(summary.validResponses - (unemployed ?? 0), 0)
-  const continued = experience ? booleanCount(experience, true) : 0
-  const continuedPercent = formatPercentage(continued, employedTotal)
   const timingLabels = [
     'Ya trabajaba antes de titularse',
     'Menos de 1 mes',
@@ -349,11 +343,17 @@ function FirstEmploymentPanel({
               Continuidad primer empleo
             </p>
             <p className="mt-4 text-4xl font-semibold tabular-nums text-ink-900">
-              {continued} de {employedTotal}{' '}
-              <span className="text-base font-normal text-ink-600">({continuedPercent})</span>
+              {employedTotal ? `${continued} de ${employedTotal}` : '—'}{' '}
+              {employedTotal > 0 && (
+                <span className="text-base font-normal text-ink-600">
+                  ({formatPercentage(continued, employedTotal)})
+                </span>
+              )}
             </p>
             <p className="mt-2 text-sm text-ink-600">
-              De los titulados actualmente ocupados, continúan trabajando en su primer empleo.
+              {employedTotal
+                ? 'Titulados que siguen en su primer empleo, sobre el total de respuestas válidas.'
+                : 'Sin respuestas válidas.'}
             </p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-container-high">
               <div
@@ -392,11 +392,11 @@ function UnemploymentPanel({
   unemployed: number | null
   unemploymentSummary: AnalyticsSummary | null
 }) {
-  const previousExperience = unemploymentSummary?.distributions.primera_experiencia_laboral
+  const { yes: previousCount, total } = binaryResponses(
+    unemploymentSummary?.distributions.experiencia_laboral_previa,
+  )
   const reasons = unemploymentSummary?.distributions.razon_no_trabaja
-  const total = unemploymentSummary?.validResponses ?? unemployed ?? 0
-  const previousCount = previousExperience ? booleanCount(previousExperience, true) : null
-  const previousPercent = previousCount == null ? null : formatPercentage(previousCount, total)
+  const previousPercent = total ? formatPercentage(previousCount, total) : null
   const average = unemploymentSummary?.numericAverages.anios_desempleo
   const median = unemploymentSummary?.numericMedians.anios_desempleo
   const deviation = unemploymentSummary?.numericStandardDeviations.anios_desempleo
@@ -421,19 +421,21 @@ function UnemploymentPanel({
             Experiencia laboral previa
           </p>
           <p className="mt-4 text-4xl font-semibold tabular-nums text-ink-900">
-            {previousCount == null ? '—' : `${previousCount} de ${total}`}{' '}
+            {!total ? '—' : `${previousCount} de ${total}`}{' '}
             {previousPercent && (
               <span className="text-base font-normal text-ink-600">({previousPercent})</span>
             )}
           </p>
           <p className="mt-2 text-sm text-ink-600">
-            Han tenido trabajo formal con anterioridad al periodo actual de búsqueda.
+            {total
+              ? 'Titulados que trabajaron antes, sobre el total de respuestas válidas.'
+              : 'Sin respuestas válidas.'}
           </p>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-container-high">
             <div
               className="h-full rounded-full bg-titulados transition-all duration-500"
               style={{
-                width: `${previousCount == null ? 0 : (previousCount / Math.max(total, 1)) * 100}%`,
+                width: `${total ? (previousCount / total) * 100 : 0}%`,
               }}
             />
           </div>

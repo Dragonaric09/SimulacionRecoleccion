@@ -17,6 +17,15 @@ import static org.mockito.Mockito.when;
 
 /** Verifica que los cruces de Titulados llegan al selector inferencial con la escala correcta. */
 class TituladosCrossServiceTest {
+    @Test
+    void recalculaLaAlertaAlExcluirValoresFueraDeEscala() {
+        var source = cross("genero", "satisfaccion_formacion", List.of("Hombre", "Mujer"),
+                List.of("De acuerdo", "En desacuerdo", "Sin valoración"), new long[][]{{1, 1, 2}, {1, 1, 0}});
+        var result = analyze("genero", "satisfaccion_formacion", source);
+        assertThat(result.cross().validCount()).isEqualTo(4);
+        assertThat(result.cross().smallSample()).isTrue();
+    }
+
 
     private final UUID datasetId = UUID.randomUUID();
     private final AnalyticsService analytics = mock(AnalyticsService.class);

@@ -132,8 +132,8 @@ final class TituladosFieldMapper implements SurveyFieldMapper {
     }
 
     private void applyBranchGuards(Map<String, Object> values) {
-        String status = String.valueOf(values.getOrDefault("situacion_laboral_actual", "")).toLowerCase();
-        boolean organization = status.contains("organización") || status.contains("organizacion") || status.contains("empresa");
+        String status = FieldMappingSupport.matchable(String.valueOf(values.getOrDefault("situacion_laboral_actual", "")));
+        boolean organization = status.contains("organizacion") || status.contains("empresa");
         if (!organization) {
             List.of("sector_trabajo", "sector_trabajo_actual", "rubro_trabajo_actual", "remuneracion_rango", "area_trabajo",
                     "cargo_actual", "pertinencia_trabajo_formacion", "departamento_trabajo",
@@ -148,7 +148,10 @@ final class TituladosFieldMapper implements SurveyFieldMapper {
         boolean unemployed = status.contains("no trabaja") || status.contains("no trabajo")
                 || status.contains("desemple") || status.contains("busqueda");
         boolean previousWork = Boolean.TRUE.equals(values.get("experiencia_laboral_previa"));
-        if (unemployed) values.remove("es_primer_empleo");
+        if (unemployed) {
+            values.remove("es_primer_empleo");
+            values.remove("primera_experiencia_laboral");
+        }
         // El tiempo hasta el primer empleo y la cantidad de empleos solo se descartan en quien nunca trabajó. Antes
         // se exigía que el empleo actual fuera el primero, pero en la versión de MS Forms la pregunta se hace a
         // todas las personas que trabajaron y así se perdían respuestas válidas (65 de 101 en el archivo del docente).
